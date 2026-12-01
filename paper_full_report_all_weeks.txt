@@ -1,0 +1,1792 @@
+week_nov10  —  FULL paper-trading report  (every market in this run)
+Paper (fake money)  |  generated 2026-12-01 10:47 Tbilisi (Asia/Tbilisi, UTC+4)
+This file updates the 2026-11-28 12:53 Tbilisi edition (which still had Nov 20–27 frozen).
+Sources:
+  - fresh server botreport at 2026-12-01 06:47 UTC (10:47 Tbilisi),
+    trade log is the authority for every trade, fee, and realised P&L row;
+  - /workspace/full_summary_week_nov10.txt  (markets through Nov 21);
+  - /workspace/market_summary_elon-musk-of-tweets-november-13-november-20-2026.txt;
+  - /workspace/market_summary_elon-musk-of-tweets-november-17-november-24-2026.txt;
+  - /workspace/market_summary_elon-musk-of-tweets-november-20-november-27-2026.txt;
+  - /workspace/predictions_history.txt  (saved 4-hour prediction tables).
+No week_nov3 summary, trade log, or prediction tables were found in /workspace;
+that earlier run is not included in the totals below.
+Figures below are taken from those files only. Final tweet counts that were not in
+a settlement report are marked unknown.
+
+================================================================================================
+1) OVERALL SUMMARY
+================================================================================================
+Run name(s)         : week_nov10   (preset --strategy fresh, model light)
+Mode                : paper (fake money)
+Start bankroll      : $40.00
+Cash now            : $35.01
+Equity now          : $37.94     (conservative mark; 5 open positions)
+Equity P&L vs $40   : $−2.06
+Total realised P&L  : $+0.3038   (vs $40.00; open positions are not in this figure)
+Fees paid (all run) : $1.8275
+Buys / sells / settled (all run): 29 / 10 / 14     (53 trade-log rows)
+Winning trades      : 10   (9 SELLs + 1 SETTLE-WIN on 240-259 in Nov 20–27)
+Losing trades       : 14   (13 SETTLE-LOSS + 1 losing SELL at $−0.1672)
+Open positions      : 5    (Nov 24–Dec 1 market, not yet settled — see section 4)
+
+Per-market realised P&L:
+  A  Nov 10–17        −$3.5631    8 buys, 3 sells, 5 settlements   fees $0.6479
+                    winning/losing sells +$4.1744 / $0.0000  /  settle losses −$7.7375
+  B  Nov 13–20        −$0.0014    6 buys, 3 sells, 3 settlements   fees $0.4469
+                    winning/losing sells +$2.9968 / $0.0000  /  settle losses −$2.9981
+  C  Nov 17–24        −$1.8130    8 buys, 4 sells, 4 settlements   fees $0.6687
+                    winning/losing sells +$5.0515 / −$0.1672  /  settle losses −$6.6973
+  D  Nov 20–27        +$5.6814    2 buys, 0 sells, 2 settlements   fees $0.01725
+                    SETTLE-WIN +$6.6806  /  SETTLE-LOSS −$0.9992
+  E  Nov 24–Dec 1      $0.0000    5 buys, 0 sells, 0 settlements   fees $0.04675
+                    OPEN: 5 unsold positions, no sells or settlements yet, realised $0.0000
+
+Current market      : elon-musk-of-tweets-november-24-december-1-2026  (OPEN)
+Time left           : 0.43 days ≈ 10.3 hours as of the last tick 2026-12-01 10:40 Tbilisi
+                       (market window ends around 21:00 Tbilisi today;
+                       settlement usually posts 23:10–23:20 Tbilisi)
+Tweets so far       : 311  (source XTracker, page and CSV both 311)
+Bot status          : status_exit=0, HEALTHY, process running (pid 671146, holds run.lock)
+                       last tick 2026-12-01 10:40 Tbilisi; 0 consecutive tick failures
+
+================================================================================================
+2) BUY AND SELL STRATEGY
+================================================================================================
+Run name           : week_nov10
+Preset             : --strategy fresh
+Bankroll           : $40
+Model              : light
+Tweet count source : XTracker
+
+BUY rule  (all three must hold):
+  - our predicted probability  >=  min_pred 10%
+  - market price               >=  min_mkt 2%
+  - net edge (ours minus ask, after fees)  >=  min_net_edge 2pt
+  - consider only the top_k=3 candidates per tick
+  - size with fractional Kelly 0.25
+  - max stake $5 per buy
+  - max_adds=0  (do not add to a bucket already held)
+  - risk limits can still block a buy that meets the three rules
+    (examples: market B, 360-379 on Nov 20; market C, 280-299 / 260-279;
+     market D, 240-259 after the 06:00 Tbilisi buy on Nov 26;
+     market E, 300-319 still blocked at 05:40 Tbilisi on Dec 1 for the same reason:
+     no averaging down, already bought 1x, max adds 0.)
+
+SELL rule:
+  - sell the whole position when bid  >  our predicted probability + 5pt hysteresis
+  - otherwise hold to settlement
+  - unsold positions are held to settlement (SETTLE-WIN if the bucket wins,
+    SETTLE-LOSS if it does not)
+  - sell reasons in the log are of the form:  bid X% > pred Y%
+
+No other numeric strategy flags were printed as a config block in the botreport.
+
+================================================================================================
+3) SETTLED MARKETS IN DATE ORDER
+================================================================================================
+Times converted from UTC to Tbilisi (UTC+4). Cost/proceeds = share notional
+(fees listed separately). Realised P&L is the trade-log value.
+
+================================================================================================
+3a) MARKET A  —  elon-musk-of-tweets-november-10-november-17-2026
+================================================================================================
+Dates              : 10–17 November 2026
+Status             : SETTLED  (SETTLE-LOSS rows at 2026-11-17 23:20 Tbilisi)
+Final tweet count  : unknown (not shown in the settlement report);
+                     last 4-hour predictions snapshot: 292 at 19:58 Tbilisi
+                     (0.05 days left then; source XTracker)
+Winning bucket     : unknown (not shown in the settlement report).
+                     Unsold positions 180-199, 200-219, 220-239, 240-259 and 260-279
+                     (the second 260-279 lot) all settled as losses.
+                     260-279 (first lot), 280-299 and 300-319 were sold before settlement.
+
+Two market-B buys were already filled before market A settled, so cash at
+the 23:20 Tbilisi settlement ($34.44) is not a clean end-of-A figure. After the last
+market-A trade (SELL 300-319 at 20:20 Tbilisi) cash was $36.4369. Market-A realised
+P&L below is from this market's trade-log rows only.
+
+This market only:  8 buys, 3 sells, 5 settlements (all SETTLE-LOSS)
+  realised P&L    : −$3.5631   (sells +$4.1744, losing settlements −$7.7375)
+  fees this market: $0.6479
+
+TRADES  —  market A only
+Time (Tbilisi)             Action       Bucket      Shares    Price Cost/Prcds      Fee    Realised  Reason
+-------------------------- ------------ ---------- -------- ------- ---------- -------- ----------  ------
+2026-11-14 21:00 Tbilisi   BUY          200-219       13.41  0.0920     1.2337   0.0560          —  buy rule  (pred 20.9%, ask 9.2%)
+2026-11-14 22:00 Tbilisi   BUY          220-239        5.64  0.1700     0.9588   0.0398          —  buy rule  (pred 20.8%, ask 17.0%)
+2026-11-14 23:00 Tbilisi   BUY          180-199       45.05  0.0290     1.3064   0.0634          —  buy rule  (pred 16.2%, ask 2.9%)
+2026-11-15 06:00 Tbilisi   BUY          240-259        5.72  0.1678     0.9599   0.0399          —  buy rule  (pred 22.6%, ask 16.0%)
+2026-11-16 09:00 Tbilisi   BUY          260-279        5.00  0.2600     1.3000   0.0481          —  buy rule  (pred 30.4%, ask 26.0%)
+2026-11-16 20:10 Tbilisi   SELL         260-279        5.00  0.4250     2.1250   0.0611   +$0.7158  bid 42.5% > pred 36.5%
+2026-11-17 06:00 Tbilisi   BUY          260-279        7.84  0.3810     2.9870   0.0925          —  buy rule  (pred 59.2%, ask 38.1%)
+2026-11-17 17:00 Tbilisi   BUY          280-299        6.34  0.5439     3.4483   0.0786          —  buy rule  (pred 73.9%, ask 54.3%)
+2026-11-17 19:40 Tbilisi   SELL         280-299        6.34  0.9090     5.7631   0.0262   +$2.2099  bid 90.9% > pred 83.4%
+2026-11-17 20:00 Tbilisi   BUY          300-319       14.05  0.0680     0.9554   0.0445          —  buy rule  (pred 11.0%, ask 6.8%)
+2026-11-17 20:20 Tbilisi   SELL         300-319       14.05  0.1670     2.3464   0.0977   +$1.2487  bid 16.7% > pred 10.1%
+2026-11-17 23:20 Tbilisi   SETTLE-LOSS  200-219       13.41  0.0000     0.0000   0.0000   −$1.2897  market resolved
+2026-11-17 23:20 Tbilisi   SETTLE-LOSS  220-239        5.64  0.0000     0.0000   0.0000   −$0.9986  market resolved
+2026-11-17 23:20 Tbilisi   SETTLE-LOSS  180-199       45.05  0.0000     0.0000   0.0000   −$1.3699  market resolved
+2026-11-17 23:20 Tbilisi   SETTLE-LOSS  240-259        5.72  0.0000     0.0000   0.0000   −$0.9998  market resolved
+2026-11-17 23:20 Tbilisi   SETTLE-LOSS  260-279        7.84  0.0000     0.0000   0.0000   −$3.0795  market resolved
+
+This market realised P&L: −$3.5631    fees this market: $0.6479
+
+Prediction tables for this market are in the appendix (section 6).
+Saved 4-hour snapshots only, starting 2026-11-15 12:00 Tbilisi. Tables before Nov 15 12:00 were not saved, so the first days of this market are missing.
+
+================================================================================================
+3b) MARKET B  —  elon-musk-of-tweets-november-13-november-20-2026
+================================================================================================
+Dates              : 13–20 November 2026
+Status             : SETTLED  (SETTLE-LOSS rows at 2026-11-20 23:20 Tbilisi;
+                     bot rolled to elon-musk-of-tweets-november-17-november-24-2026)
+Final tweet count  : unknown (not shown in the settlement report);
+                     last recorded in this market: 351 at 20:10 Tbilisi (decision log);
+                     last 4-hour predictions snapshot: 347 at 20:03 Tbilisi (source XTracker)
+Winning bucket     : unknown (not shown in the settlement report).
+                     Unsold positions 380-399, 400-419, 420-439 all settled as losses.
+                     340-359 and 360-379 were sold before settlement.
+
+Account at settlement (start $40.00, includes previous Nov 10–17 market):
+  cash $36.44, equity $36.44, realised P&L vs $40: $−3.5645, open positions 0.
+
+This market only:  6 buys, 3 sells, 3 settlements (all SETTLE-LOSS)
+  realised P&L    : −$0.0014   (sells +$2.9968, losing settlements −$2.9981)
+  fees this market: $0.4469
+
+TRADES  —  market B only
+Time (Tbilisi)             Action       Bucket      Shares    Price Cost/Prcds      Fee    Realised  Reason
+-------------------------- ------------ ---------- -------- ------- ---------- -------- ----------  ------
+2026-11-17 21:00 Tbilisi   BUY          420-439       13.65  0.0700     0.9555   0.0444          —  buy rule  (pred 13.5%, ask 7.0%)
+2026-11-17 22:00 Tbilisi   BUY          400-419        8.86  0.1080     0.9569   0.0427          —  buy rule  (pred 14.7%, ask 10.8%)
+2026-11-18 07:00 Tbilisi   BUY          380-399        7.66  0.1250     0.9575   0.0419          —  buy rule  (pred 15.9%, ask 12.5%)
+2026-11-19 11:40 Tbilisi   SELL         380-399        7.66  0.3008     2.3039   0.0806   +$1.2239  bid 30.1% > pred 24.9%
+2026-11-20 03:10 Tbilisi   BUY          380-399        5.99  0.1600     0.9584   0.0403          —  buy rule  (pred 20.2%, ask 16.0%)
+2026-11-20 04:10 Tbilisi   BUY          340-359        5.01  0.2400     1.2024   0.0457          —  buy rule  (pred 30.7%, ask 24.0%)
+2026-11-20 09:20 Tbilisi   SELL         340-359        5.01  0.5610     2.8106   0.0617   +$1.5008  bid 56.1% > pred 50.8%
+2026-11-20 16:10 Tbilisi   BUY          360-379        5.48  0.1750     0.9590   0.0396          —  buy rule  (pred 24.4%, ask 17.5%)
+2026-11-20 20:30 Tbilisi   SELL         360-379        5.48  0.2410     1.3207   0.0501   +$0.2720  bid 24.1% > pred 10.5%
+2026-11-20 23:20 Tbilisi   SETTLE-LOSS  420-439       13.65  0.0000     0.0000   0.0000   −$0.9999  market resolved
+2026-11-20 23:20 Tbilisi   SETTLE-LOSS  400-419        8.86  0.0000     0.0000   0.0000   −$0.9996  market resolved
+2026-11-20 23:20 Tbilisi   SETTLE-LOSS  380-399        5.99  0.0000     0.0000   0.0000   −$0.9987  market resolved
+
+This market realised P&L: −$0.0014    fees this market: $0.4469
+
+Prediction tables for this market are in the appendix (section 6).
+Saved 4-hour snapshots from 2026-11-18 00:01 through 2026-11-20 20:03 Tbilisi.
+
+================================================================================================
+3c) MARKET C  —  elon-musk-of-tweets-november-17-november-24-2026
+================================================================================================
+Dates              : 17–24 November 2026
+Status             : SETTLED  (SETTLE-LOSS rows at 2026-11-24 23:10 Tbilisi;
+                     bot rolled to elon-musk-of-tweets-november-20-november-27-2026)
+Final tweet count  : unknown (not shown in the settlement report);
+                     last recorded in this market: 279 at 19:50 Tbilisi (decision log, 15:50 UTC);
+                     last 4-hour predictions snapshot: 279 at 20:00 Tbilisi (source XTracker)
+Winning bucket     : unknown (not shown in the settlement report).
+                     Unsold positions 200-219, 220-239, 240-259, 260-279 all settled as losses.
+                     280-299 was sold before settlement (bought and sold three times in this market).
+
+Account at settlement (start $40.00, includes previous Nov 10–17 and Nov 13–20 markets):
+  cash $34.62, equity $34.62, realised P&L vs $40: $−5.3775, fees (all run then) $1.7635,
+  buys/sells/settled (run): 22 / 10 / 12, open positions 0.
+
+This market only:  8 buys, 4 sells, 4 settlements (all SETTLE-LOSS)
+  realised P&L    : −$1.8130   (sells +$4.8844, losing settlements −$6.6973)
+  fees this market: $0.6687
+
+TRADES  —  market C only
+Time (Tbilisi)             Action       Bucket      Shares    Price Cost/Prcds      Fee    Realised  Reason
+-------------------------- ------------ ---------- -------- ------- ---------- -------- ----------  ------
+2026-11-21 21:00 Tbilisi   BUY          220-239       15.61  0.0790     1.2332   0.0568          —  buy rule  (pred 20.9%, ask 7.9%)
+2026-11-21 22:00 Tbilisi   BUY          240-259        5.99  0.1600     0.9584   0.0403          —  buy rule  (pred 21.1%, ask 16.0%)
+2026-11-21 23:00 Tbilisi   BUY          200-219       38.02  0.0311     1.1827   0.0573          —  buy rule  (pred 15.7%, ask 2.4%)
+2026-11-22 16:50 Tbilisi   BUY          260-279        6.39  0.1500     0.9585   0.0407          —  buy rule  (pred 23.5%, ask 15.0%)
+2026-11-23 02:50 Tbilisi   BUY          280-299        5.03  0.2200     1.1066   0.0432          —  buy rule  (pred 29.5%, ask 22.0%)
+2026-11-23 20:40 Tbilisi   SELL         280-299        5.03  0.4600     2.3138   0.0625   +$1.1016  bid 46.0% > pred 38.3%
+2026-11-23 23:50 Tbilisi   BUY          280-299        5.01  0.3200     1.6032   0.0545          —  buy rule  (pred 44.8%, ask 32.0%)
+2026-11-24 07:50 Tbilisi   SELL         280-299        5.01  0.6100     3.0561   0.0596   +$1.3388  bid 61.0% > pred 55.0%
+2026-11-24 16:50 Tbilisi   SELL         260-279        6.39  0.5772     3.6884   0.0780   +$2.6112  bid 57.9% > pred 51.3%
+2026-11-24 16:50 Tbilisi   BUY          280-299        5.00  0.3800     1.9000   0.0589          —  buy rule  (pred 43.0%, ask 38.0%)
+2026-11-24 18:50 Tbilisi   SELL         280-299        5.00  0.3700     1.8500   0.0583   −$0.1672  bid 37.0% > pred 30.5%
+2026-11-24 18:50 Tbilisi   BUY          260-279        5.00  0.6220     3.1100   0.0588          —  buy rule  (pred 66.6%, ask 62.2%)
+2026-11-24 23:10 Tbilisi   SETTLE-LOSS  220-239       15.61  0.0000     0.0000   0.0000   −$1.2900  market resolved
+2026-11-24 23:10 Tbilisi   SETTLE-LOSS  240-259        5.99  0.0000     0.0000   0.0000   −$0.9987  market resolved
+2026-11-24 23:10 Tbilisi   SETTLE-LOSS  200-219       38.02  0.0000     0.0000   0.0000   −$1.2399  market resolved
+2026-11-24 23:10 Tbilisi   SETTLE-LOSS  260-279        5.00  0.0000     0.0000   0.0000   −$3.1688  market resolved
+
+This market realised P&L: −$1.8130    fees this market: $0.6687
+
+Prediction tables for this market are in the appendix (section 6).
+Saved 4-hour snapshots from 2026-11-20 23:59 through 2026-11-24 20:00 Tbilisi.
+
+================================================================================================
+3d) MARKET D  —  elon-musk-of-tweets-november-20-november-27-2026
+================================================================================================
+Dates              : 20–27 November 2026
+Status             : SETTLED  (SETTLE-LOSS + SETTLE-WIN at 2026-11-28 12:58 Tbilisi;
+                     bot rolled to elon-musk-of-tweets-november-24-december-1-2026)
+Final tweet count  : unknown (not shown in the settlement report).
+                     Last live tick before the Nov 26 crash: 219 tweets at 2026-11-26 10:50 Tbilisi
+                     (source XTracker). Predictions then stayed frozen at 219 / 1.42 days left
+                     until after settlement. The winning bucket implies the official total was in 240-259.
+Winning bucket     : 240-259  (SETTLE-WIN on 240-259 $+6.6806; SETTLE-LOSS on unsold 300-319 $−0.9992).
+
+Account at settlement (start $40.00, includes previous Nov 10–17, Nov 13–20, and Nov 17–24 markets):
+  cash $40.30, equity $40.30, realised P&L vs $40: $+0.3038, fees (all run then) $1.7807,
+  buys/sells/settled (run): 24 / 10 / 14, open positions 0.
+Cash at this market's start (after Nov 17–24 settlement) was $34.62.
+The bot had been down since 2026-11-26 11:04 Tbilisi; settlement was written at 12:58 Tbilisi
+on Nov 28 after the run was started again (it resumes).
+
+This market only:  2 buys, 0 sells, 2 settlements (1 SETTLE-WIN, 1 SETTLE-LOSS)
+  realised P&L    : +$5.6814   (SETTLE-WIN 240-259 +$6.6806, SETTLE-LOSS 300-319 −$0.9992)
+  fees this market: $0.01725
+
+TRADES  —  market D only
+Time (Tbilisi)             Action       Bucket      Shares    Price Cost/Prcds      Fee    Realised  Reason
+-------------------------- ------------ ---------- -------- ------- ---------- -------- ----------  ------
+2026-11-25 15:00 Tbilisi   BUY          300-319        7.62  0.1300     0.9906   0.0086          —  buy rule  (pred 16.4%, ask 13.0%)
+2026-11-26 06:00 Tbilisi   BUY          240-259        7.68  0.1290     0.9908   0.0086          —  buy rule  (pred 17.0%, ask 12.0%)
+2026-11-28 12:58 Tbilisi   SETTLE-LOSS  300-319        7.62  0.0000     0.0000   0.0000   −$0.9992  market resolved
+2026-11-28 12:58 Tbilisi   SETTLE-WIN   240-259        7.68  1.0000     7.6800   0.0000   +$6.6806  market resolved
+
+This market realised P&L: +$5.6814    fees this market: $0.01725
+
+Prediction tables for this market are in the appendix (section 6).
+Saved 4-hour snapshots from 2026-11-25 00:00 through 2026-11-28 11:58 Tbilisi. The 00:00 table (156 tweets, 2.88 days left) already belongs to this market; the NEW MARKET marker appears at 04:05 Tbilisi. Tables from 2026-11-26 12:00 through 11:58 Nov 28 repeat the frozen last-tick snapshot (219 tweets, 1.42 days left).
+
+================================================================================================
+4) MARKET E  —  elon-musk-of-tweets-november-24-december-1-2026  (CURRENT, STILL OPEN)
+================================================================================================
+Dates              : 24 November – 1 December 2026
+Status             : OPEN  (as of 2026-12-01 10:47 Tbilisi; last tick 10:40 Tbilisi).
+                     Time left at that tick: 0.43 days ≈ 10.3 hours, so the market window
+                     ends around 21:00 Tbilisi today. Settlement usually appears 23:10–23:20 Tbilisi.
+Final tweet count  : n/a (market still open). Last live tick: 311 tweets at 2026-12-01 10:40 Tbilisi
+                     (source XTracker; polymarket page 311, csv 311, diff 0).
+Winning bucket     : n/a (market still open).
+
+Account now (start $40.00, includes all previous markets):
+  cash $35.01, equity $37.94 (conservative), realised P&L vs $40: $+0.3038,
+  fees (all run) $1.8275, buys/sells/settled (run): 29 / 10 / 14, open positions 5.
+Realised P&L in this market so far is $0.0000 (buys only; no sells yet).
+
+This market only:  5 buys, 0 sells, 0 settlements
+  realised P&L    : $0.0000   (no sells and no settlement rows yet)
+  fees this market: $0.04675
+
+TRADES  —  market E only
+Time (Tbilisi)             Action       Bucket      Shares    Price Cost/Prcds      Fee    Realised  Reason
+-------------------------- ------------ ---------- -------- ------- ---------- -------- ----------  ------
+2026-11-28 21:00 Tbilisi   BUY          220-239       19.15  0.0600     1.1490   0.0108          —  buy rule  (pred 16.8%, ask 6.0%)
+2026-11-28 22:00 Tbilisi   BUY          240-259        7.08  0.1400     0.9912   0.0085          —  buy rule  (pred 21.6%, ask 14.0%)
+2026-11-29 13:00 Tbilisi   BUY          260-279        8.26  0.1200     0.9912   0.0087          —  buy rule  (pred 19.8%, ask 12.0%)
+2026-11-29 22:40 Tbilisi   BUY          280-299       12.10  0.0835     1.0106   0.0093          —  buy rule  (pred 18.0%, ask 8.0%)
+2026-11-30 00:40 Tbilisi   BUY          300-319        7.45  0.1490     1.1100   0.0095          —  buy rule  (pred 25.3%, ask 14.9%)
+
+This market realised P&L: $0.0000    fees this market: $0.04675
+
+Open positions (unsold, held to settlement unless a sell trigger hits):
+  220-239   19.15 sh   avg price 0.0600   bought 2026-11-28 21:00 Tbilisi
+             bucket later lost its order book (HTTP 404 from 2026-11-30 00:10 Tbilisi); still held
+  240-259    7.08 sh   avg price 0.1400   bought 2026-11-28 22:00 Tbilisi
+             bucket later lost its order book (HTTP 404 from 2026-11-30 03:20 Tbilisi); still held
+  260-279    8.26 sh   avg price 0.1200   bought 2026-11-29 13:00 Tbilisi   held
+  280-299   12.10 sh   avg price 0.0835   bought 2026-11-29 22:40 Tbilisi
+             bucket later lost its order book (HTTP 404 from 2026-12-01 06:50 Tbilisi); still held
+  300-319    7.45 sh   avg price 0.1490   bought 2026-11-30 00:40 Tbilisi   held
+             (on the 10:47 Tbilisi snapshot: ours 39.1%, mkt mid 40.0%, edge −1.1pt)
+
+Last live prediction snapshot (fresh botreport, 2026-12-01 10:47 Tbilisi;
+last tick 10:40 Tbilisi, 311 tweets, 0.43 days left, model: light):
+--- MARKET vs OUR MODEL   (tweets so far 311, 0.43 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    300-319   39.1%    40.0%   39.7%   40.2%   -1.1pt     7.45   held
+    320-339   46.6%    48.4%   48.3%   48.6%   -2.0pt     0.00   
+    340-359   11.3%    11.1%   11.0%   11.1%   +0.2pt     0.00   
+    360-379    2.4%     0.9%    0.8%    1.0%   +1.4pt     0.00
+
+Lower held buckets (220-239 through 280-299) no longer appear in this latest table
+because those markets are already treated as closed; the shares are still open
+positions and will settle with the event.
+
+Prediction tables for this market are in the appendix (section 6).
+Saved 4-hour snapshots from 2026-11-28 15:59 Tbilisi onward. The 15:59 table (158 tweets, 3.22 days left) already belongs to this market; the NEW MARKET marker in predictions_history.txt appears at 19:58 Tbilisi. The 10:47 Tbilisi botreport snapshot (311 tweets, 0.43 days left) is appended in the appendix.
+
+================================================================================================
+5) INCIDENTS AND WARNINGS
+================================================================================================
+All times Tbilisi (UTC+4).
+
+Restart after the Nov 26 crash
+------------------------------
+The trader was down from 2026-11-26 11:04 Tbilisi (SystemExit code 1; CRIT run.lock
+with no process; last tick 10:50 Tbilisi, tweets frozen at 219) until 28 November.
+From the Nov 20–27 market-end file:
+  2026-11-28 12:58 Tbilisi  market resolved (SETTLE-LOSS 300-319, SETTLE-WIN 240-259)
+  2026-11-28 13:17 Tbilisi  SIGTERM then restart (log: 2026-11-28T09:17:59,365+00:00) — normal after rollover
+  2026-11-28 15:50 Tbilisi  bot running again on the new market (pid 549768, holds run.lock,
+                           last tick 2026-11-28T11:50:00+00:00)
+Start-up check failures that stopped the first restart attempts on Nov 26:
+  reason: page scrape failed (rc=0): 2026-11-26 07:01:36,595 - TweetCountGetter - ERROR - Failed to retrieve tweet count: Locator.text_content: Timeout 30000ms exceeded.
+  reason: page scrape failed (rc=0): 2026-11-26 07:04:56,569 - TweetCountGetter - ERROR - Failed to retrieve tweet count: Locator.text_content: Timeout 30000ms exceeded.
+Prior 4-hour reports recorded a SIGTERM at 2026-11-26 10:59 Tbilisi, then those failed
+restarts at 11:01 and 11:04, with:
+  START-UP CHECK FAILED - cannot read Polymarket's tweet count from
+  https://polymarket.com/event/elon-musk-of-tweets-november-10-november-17-2026
+  (an old market URL; the page scrape timed out).
+Those two scrape-timeout lines are still echoed in later botreport WARNINGS 6h windows.
+
+SIGTERM on 1 December (followed by a restart — not an alarm)
+-------------------------------------------------------------
+From the fresh botreport WARNINGS 6h:
+  2026-12-01T06:35:53,537+00:00 WARNING received signal SIGTERM - stopping after the current tick
+    (10:35 Tbilisi)
+The next tick is 2026-12-01 10:40 Tbilisi. As of 10:47 Tbilisi the process is running
+again (pid 671146, holds run.lock), status_exit=0, HEALTHY, heartbeat OK, 0 consecutive
+tick failures. Standing rule: a SIGTERM followed by a restart is normal, not an alarm.
+
+XTracker refresh failures
+-------------------------
+Market A (Nov 10–17): from the compiled 4-hour reports used in the Nov 21 summary,
+  no CRIT and no XTRACKER REFRESH FAILED.
+
+Market B (Nov 13–20), from that same compiled summary:
+  - Nov 18 21:01–21:10 Tbilisi: XTRACKER REFRESH FAILED, including HTTP 503
+  - Nov 19 15:31 Tbilisi: XTRACKER REFRESH FAILED (download timeout)
+
+Market C (Nov 17–24): the settlement report generated 2026-11-25 00:00 Tbilisi states
+  that earlier 4-hour reports did not flag CRIT / XTRACKER failures / stale tweet
+  history for this market in the data used there.
+
+Market D (Nov 20–27): the market-end file does not add dated XTRACKER REFRESH FAILED
+  lines. The stall was the Nov 26 start-up scrape failure / crash, not an XTracker CSV refresh.
+
+Since the Nov 28 restart (Market E), 4-hour botreports recorded these
+XTRACKER REFRESH FAILED events (all transient; later ticks used count_source=xtracker again):
+
+  2026-11-29 10:20 Tbilisi  (2026-11-29T06:20:23,473+00:00)
+    ERROR tweet data refresh FAILED: exit code 1: attempt 1: ExportInvalid('export is an HTML page, not a CSV (site error?)')
+    ERROR XTRACKER REFRESH FAILED (1 in a row): ... next try in 5 min | our XTracker data is 10 min old
+    Recovered by the 11:50 Tbilisi tick (count_used 204).
+
+  2026-11-29 15:30 Tbilisi  (2026-11-29T11:30:50,570+00:00)
+    ERROR XTRACKER REFRESH FAILED (1 in a row): TimeoutError('Locator.wait_for: Timeout 30000ms exceeded.')
+    waiting for locator("//*[text()='Export Data']").first to be visible | next try in 4 min
+    Recovered by the 16:00 Tbilisi tick (count_used 217).
+
+  Further TimeoutError / Export Data locator failures the same afternoon and evening
+  (Tbilisi, from the 20:00-cycle report): 16:20, 16:30 (2 in a row), 17:31, 19:20.
+  17:10 Tbilisi: ExportInvalid ('export is an HTML page, not a CSV').
+  At 16:40 Tbilisi: SELL CHECKS SKIPPED for 3 open position(s): waiting for XTracker (0 of 60 min).
+
+  2026-11-29 22:10 Tbilisi  (2026-11-29T18:10:41,988+00:00)
+    ERROR XTRACKER REFRESH FAILED (1 in a row): ExportInvalid('export is an HTML page, not a CSV (site error?)')
+    next try in 6 min | our XTracker data is 10 min old
+    Also: new entries blocked: Polymarket page shows more tweets (243) than XTracker (239).
+
+  2026-11-29 22:20 Tbilisi  (2026-11-29T18:20:22,654+00:00)
+    ERROR XTRACKER REFRESH FAILED (2 in a row): ExportInvalid('export is an HTML page, not a CSV (site error?)')
+    next try in 10 min | our XTracker data is 20 min old
+    Also: XTRACKER SYNC CHECK unavailable (ReadTimeout on https://www.xtracker.io/api/users) — not blocking;
+    new entries blocked: page 244 vs XTracker 239.
+    22:30 Tbilisi: SELL CHECKS SKIPPED for 3 open position(s): waiting for XTracker (0 of 60 min);
+    new entries blocked: XTracker count unavailable or its refresh is failing.
+
+  2026-11-29 23:20 Tbilisi  (2026-11-29T19:20:17,804+00:00)
+    ERROR XTRACKER REFRESH FAILED (1 in a row): ExportInvalid('export is an HTML page, not a CSV (site error?)')
+    next try in 6 min | our XTracker data is 10 min old
+    Counts were back in line on the 23:50 Tbilisi tick (count_used 249).
+
+  2026-12-01 00:00 Tbilisi  (2026-11-30T20:00:34,933+00:00)
+    ERROR XTRACKER REFRESH FAILED (1 in a row): ExportInvalid('export is an HTML page, not a CSV (site error?)')
+    next try in 5 min | our XTracker data is 10 min old
+    The 00:00 Tbilisi tick still used count_source=xtracker, count_used 294.
+
+  2026-12-01 05:10 Tbilisi  (2026-12-01T01:10:21,823+00:00)
+    ERROR XTRACKER REFRESH FAILED (1 in a row): ExportInvalid('export is an HTML page, not a CSV (site error?)')
+    next try in 4 min | our XTracker data is 10 min old
+    Recovered by the 07:50 Tbilisi tick (count_used 300). This line is still in the
+    10:47 Tbilisi botreport WARNINGS 6h. As of that report, XTracker is OK (311/311).
+
+Other warnings recorded in the source files (standing rules: these are not alarms)
+---------------------------------------------------------------------------------
+  - page-below-XTracker count mismatches (e.g. Nov 21 12:00, page 144 vs 145;
+    Nov 30 19:58 Tbilisi, page 287 vs XTracker 289: using XTracker for both buys and sells);
+  - XTRACKER SYNC CHECK unavailable / ReadTimeout (e.g. Nov 29 04:10 and 22:20 Tbilisi) — not blocking;
+  - order-book HTTP 404s for closed unheld or already-passed buckets, treated as closed
+    (including 160-179, 200-219, 220-239, 240-259, 280-299 on the current market);
+  - 'open position(s) have no live bid' as those buckets go illiquid (valued at last mark or 0);
+  - risk-limit blocks for max_adds=0;
+  - SIGTERM followed by a restart (Nov 28 13:17 after rollover; Dec 1 10:35).
+
+================================================================================================
+6) APPENDIX  —  ALL SAVED PREDICTION TABLES, GROUPED BY MARKET
+================================================================================================
+Copied from /workspace/predictions_history.txt. Tables before 2026-11-15 12:00 Tbilisi
+were not saved. Market D tables from 2026-11-26 12:00 through 2026-11-28 11:58 repeat the
+frozen last-tick snapshot and are not new live forecasts. Market E includes every table
+from 2026-11-28 15:59 through 2026-12-01 07:57, plus the fresh 10:47 Tbilisi botreport snapshot.
+
+------------------------------------------------------------------------------------------------
+Market A  —  elon-musk-of-tweets-november-10-november-17-2026
+Tables: 2026-11-15 12:00 through 2026-11-17 19:58 Tbilisi.
+Saved tables in this section: 15
+------------------------------------------------------------------------------------------------
+
+=== 2026-11-15 12:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 174, 2.38 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    3.0%     0.4%    0.3%    0.4%   +2.6pt    45.05   held
+    200-219   15.9%     3.0%    2.8%    3.2%  +12.7pt    13.41   held
+    220-239   25.4%     9.5%    9.0%   10.0%  +15.4pt     5.64   BUY candidate (meets all 3 rules)
+    240-259   23.4%    19.5%   19.0%   20.0%   +3.4pt     5.72   held
+    260-279   15.9%    27.6%   27.4%   27.8%  -11.9pt     0.00   
+    280-299    8.9%    20.9%   20.9%   21.0%  -12.1pt     0.00   
+    300-319    4.3%     9.9%    9.3%   10.5%   -6.2pt     0.00   
+    320-339    1.9%     5.3%    5.3%    5.4%   -3.5pt     0.00   
+    340-359    0.8%     2.0%    1.9%    2.1%   -1.3pt     0.00   
+    360-379    0.3%     1.1%    1.1%    1.2%   -0.9pt     0.00
+
+=== 2026-11-15 15:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 185, 2.22 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.4%       -       -     0.1%   +0.3pt    45.05   held
+    200-219    8.2%     1.6%    1.4%    1.7%   +6.5pt    13.41   held
+    220-239   22.0%     6.0%    5.0%    7.0%  +15.0pt     5.64   BUY candidate (meets all 3 rules)
+    240-259   25.9%    19.0%   18.0%   20.0%   +5.9pt     5.72   BUY candidate (meets all 3 rules)
+    260-279   20.1%    26.7%   26.5%   26.9%   -6.8pt     0.00   
+    280-299   12.2%    24.6%   24.4%   24.9%  -12.7pt     0.00   
+    300-319    6.3%    12.5%   12.1%   12.9%   -6.6pt     0.00   
+    320-339    2.9%     6.2%    5.7%    6.6%   -3.7pt     0.00   
+    340-359    1.2%     3.1%    3.0%    3.3%   -2.1pt     0.00   
+    360-379    0.5%     1.4%    1.4%    1.5%   -1.0pt     0.00
+
+=== 2026-11-15 20:02 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 185, 2.04 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.3%       -       -     0.1%   +0.2pt    45.05   held
+    200-219    6.8%     1.6%    1.4%    1.7%   +5.1pt    13.41   held
+    220-239   20.5%     7.5%    7.0%    8.0%  +12.5pt     5.64   BUY candidate (meets all 3 rules)
+    240-259   26.0%    21.5%   21.0%   22.0%   +4.0pt     5.72   BUY candidate (meets all 3 rules)
+    260-279   21.1%    27.5%   27.4%   27.6%   -6.5pt     0.00   
+    280-299   13.2%    24.3%   24.1%   24.6%  -11.4pt     0.00   
+    300-319    6.9%    12.0%   12.0%   12.1%   -5.2pt     0.00   
+    320-339    3.2%     5.1%    5.0%    5.2%   -2.0pt     0.00   
+    340-359    1.3%     1.7%    1.6%    1.8%   -0.5pt     0.00   
+    360-379    0.5%     1.0%    0.9%    1.1%   -0.6pt     0.00
+
+=== 2026-11-16 00:06 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 189, 1.87 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.3%       -       -     0.1%   +0.2pt    45.05   held
+    200-219   10.0%     3.0%    2.8%    3.2%   +6.8pt    13.41   held
+    220-239   26.2%    12.5%   12.0%   13.0%  +13.2pt     5.64   BUY candidate (meets all 3 rules)
+    240-259   27.5%    24.5%   24.0%   25.0%   +2.5pt     5.72   held
+    260-279   18.7%    26.6%   26.3%   26.8%   -8.1pt     0.00   
+    280-299    9.9%    20.0%   19.9%   20.0%  -10.1pt     0.00   
+    300-319    4.5%     6.9%    6.4%    7.3%   -2.8pt     0.00   
+    320-339    1.8%     2.6%    2.6%    2.7%   -0.9pt     0.00   
+    340-359    0.7%     1.0%    1.0%    1.1%   -0.4pt     0.00
+
+=== 2026-11-16 04:07 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 202, 1.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    2.4%     0.5%    0.4%    0.5%   +1.9pt    13.41   held
+    220-239   19.3%     6.0%    5.0%    7.0%  +12.3pt     5.64   BUY candidate (meets all 3 rules)
+    240-259   30.0%    23.5%   22.0%   25.0%   +5.0pt     5.72   BUY candidate (meets all 3 rules)
+    260-279   24.0%    29.4%   29.2%   29.7%   -5.7pt     0.00   
+    280-299   13.7%    21.6%   20.9%   22.2%   -8.5pt     0.00   
+    300-319    6.4%     8.1%    8.0%    8.1%   -1.7pt     0.00   
+    320-339    2.6%     3.0%    2.8%    3.3%   -0.7pt     0.00   
+    340-359    1.0%     1.1%    1.0%    1.2%   -0.2pt     0.00
+
+=== 2026-11-16 07:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 221, 1.55 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    3.0%     1.8%    1.7%    1.8%   +1.2pt     5.64   held
+    240-259   20.9%    12.5%   12.0%   13.0%   +7.9pt     5.72   BUY candidate (meets all 3 rules)
+    260-279   30.4%    33.2%   32.4%   34.0%   -3.6pt     0.00   
+    280-299   23.3%    27.2%   27.1%   27.2%   -3.9pt     0.00   
+    300-319   12.9%    14.0%   13.4%   14.6%   -1.7pt     0.00   
+    320-339    5.9%     6.3%    5.9%    6.8%   -0.9pt     0.00   
+    340-359    2.3%     2.4%    2.0%    2.7%   -0.4pt     0.00   
+    360-379    0.8%     0.9%    0.8%    1.0%   -0.2pt     0.00
+
+=== 2026-11-16 12:06 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 231, 1.37 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    0.9%     0.7%    0.3%    1.1%   -0.2pt     5.64   held
+    240-259   20.6%     3.0%    2.9%    3.1%  +17.5pt     5.72   BUY candidate (meets all 3 rules)
+    260-279   34.1%    25.6%   25.1%   26.1%   +8.0pt     5.00   BUY candidate (meets all 3 rules)
+    280-299   24.5%    40.2%   40.0%   40.5%  -16.0pt     0.00   
+    300-319   12.2%    19.1%   19.0%   19.2%   -7.0pt     0.00   
+    320-339    5.0%     6.6%    6.1%    7.0%   -2.0pt     0.00   
+    340-359    1.8%     2.4%    2.3%    2.4%   -0.6pt     0.00   
+    360-379    0.6%     0.9%    0.9%    1.0%   -0.4pt     0.00
+
+=== 2026-11-16 16:02 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 232, 1.21 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    0.9%     0.2%    0.2%    0.3%   +0.6pt     5.64   held
+    240-259   22.1%     8.9%    8.9%    9.0%  +13.1pt     5.72   BUY candidate (meets all 3 rules)
+    260-279   35.1%    31.9%   31.9%   32.0%   +3.1pt     5.00   held
+    280-299   23.9%    33.5%   33.4%   33.5%   -9.6pt     0.00   
+    300-319   11.4%    17.1%   17.0%   17.1%   -5.7pt     0.00   
+    320-339    4.4%     4.7%    4.6%    4.8%   -0.4pt     0.00   
+    340-359    1.5%     1.8%    1.8%    1.9%   -0.4pt     0.00
+
+=== 2026-11-16 20:06 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 234, 1.04 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    1.3%     0.5%    0.5%    0.6%   +0.7pt     5.64   held
+    240-259   31.0%    11.3%   10.7%   11.9%  +19.1pt     5.72   BUY candidate (meets all 3 rules)
+    260-279   36.6%    39.8%   39.5%   40.0%   -3.4pt     5.00   held
+    280-299   19.6%    34.6%   34.6%   34.7%  -15.1pt     0.00   
+    300-319    7.7%     9.8%    9.5%   10.0%   -2.3pt     0.00   
+    320-339    2.6%     2.5%    2.4%    2.5%   +0.1pt     0.00   
+    340-359    0.8%     0.9%    0.8%    0.9%   -0.1pt     0.00
+
+=== 2026-11-17 00:05 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 238, 0.87 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    0.8%       -       -     0.1%   +0.7pt     5.64   held
+    240-259   44.5%    11.3%   10.7%   12.0%  +32.5pt     5.72   BUY candidate (meets all 3 rules)
+    260-279   35.6%    48.0%   47.1%   48.9%  -13.3pt     0.00   
+    280-299   13.5%    28.7%   27.9%   29.5%  -16.0pt     0.00   
+    300-319    4.1%     8.3%    7.6%    9.1%   -5.0pt     0.00   
+    320-339    1.1%     2.0%    1.8%    2.2%   -1.1pt     0.00
+
+=== 2026-11-17 04:07 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 248, 0.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    0.0%       -       -     0.1%   -0.1pt     5.64   held
+    240-259   29.8%     6.7%    6.3%    7.1%  +22.7pt     5.72   BUY candidate (meets all 3 rules)
+    260-279   47.0%    53.3%   52.8%   53.8%   -6.8pt     0.00   
+    280-299   17.0%    30.4%   30.4%   30.5%  -13.5pt     0.00   
+    300-319    4.7%     8.0%    7.4%    8.5%   -3.8pt     0.00   
+    320-339    1.2%     1.7%    1.5%    1.8%   -0.6pt     0.00
+
+=== 2026-11-17 08:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 265, 0.54 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    0.0%       -       -     0.1%   -0.1pt     5.64   held
+    240-259    0.0%       -       -     0.1%   -0.1pt     5.72   held
+    260-279   48.9%    28.5%   28.0%   29.0%  +19.9pt     7.84   BUY candidate (meets all 3 rules)
+    280-299   37.4%    58.5%   58.1%   58.9%  -21.5pt     0.00   
+    300-319   10.5%    12.3%   11.7%   12.9%   -2.4pt     0.00   
+    320-339    2.5%     1.9%    1.9%    2.0%   +0.5pt     0.00   
+    340-359    0.6%     0.4%    0.3%    0.5%   +0.1pt     0.00
+
+=== 2026-11-17 12:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 281, 0.37 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    0.0%       -       -     0.1%   -0.1pt     5.64   held
+    240-259    0.0%       -       -     0.1%   -0.1pt     5.72   held
+    260-279    0.0%       -       -     0.1%   -0.1pt     7.84   held
+    280-299   79.8%    79.5%   79.4%   79.5%   +0.3pt     0.00   
+    300-319   16.5%    16.9%   16.8%   17.0%   -0.5pt     0.00   
+    320-339    3.0%     2.8%    2.7%    2.8%   +0.2pt     0.00   
+    340-359    0.6%     0.5%    0.5%    0.6%   -0.0pt     0.00
+
+=== 2026-11-17 16:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 285, 0.21 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    0.0%       -       -     0.1%   -0.1pt     5.64   held
+    240-259    0.0%       -       -     0.1%   -0.1pt     5.72   held
+    260-279    0.0%       -       -     0.1%   -0.1pt     7.84   held
+    280-299   79.7%    76.3%   75.4%   77.2%   +2.5pt     0.00   
+    300-319   17.1%    18.9%   18.3%   19.6%   -2.5pt     0.00   
+    320-339    2.7%     2.6%    2.5%    2.7%   -0.0pt     0.00
+
+=== 2026-11-17 19:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 292, 0.05 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.0%       -       -     0.1%   -0.1pt    45.05   held
+    200-219    0.0%       -       -     0.1%   -0.1pt    13.41   held
+    220-239    0.0%       -       -     0.1%   -0.1pt     5.64   held
+    240-259    0.0%       -       -     0.1%   -0.1pt     5.72   held
+    260-279    0.0%       -       -     0.1%   -0.1pt     7.84   held
+    280-299   85.5%    92.3%   91.6%   92.9%   -7.4pt     0.00   
+    300-319   13.1%     7.2%    6.3%    8.0%   +5.1pt     0.00   BUY candidate (meets all 3 rules)
+    320-339    1.2%     0.1%    0.1%    0.2%   +1.0pt     0.00
+
+------------------------------------------------------------------------------------------------
+Market B  —  elon-musk-of-tweets-november-13-november-20-2026
+Tables: 2026-11-18 00:01 through 2026-11-20 20:03 Tbilisi.
+Saved tables in this section: 18
+------------------------------------------------------------------------------------------------
+
+=== 2026-11-18 00:01 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 239, 2.87 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    280-299    0.1%     3.4%    3.0%    3.8%   -3.7pt     0.00   
+    300-319    0.7%     7.5%    7.0%    8.0%   -7.3pt     0.00   
+    320-339    2.7%    16.5%   15.8%   17.3%  -14.6pt     0.00   
+    340-359    6.3%    20.2%   20.0%   20.3%  -14.0pt     0.00   
+    360-379   10.5%    19.0%   18.5%   19.5%   -9.0pt     0.00   
+    380-399   13.7%    16.3%   16.2%   16.4%   -2.7pt     0.00   
+    400-419   15.0%    10.0%    9.9%   10.0%   +5.0pt     8.86   BUY candidate (meets all 3 rules)
+    420-439   14.1%     4.3%    4.2%    4.5%   +9.6pt    13.65   BUY candidate (meets all 3 rules)
+    440-459   11.8%     2.7%    2.4%    2.9%   +8.9pt     0.00   
+    460-479    9.0%     1.1%    1.0%    1.2%   +7.8pt     0.00   
+    480-499    6.3%     0.4%    0.3%    0.4%   +5.9pt     0.00   
+    500-519    4.1%     0.4%    0.3%    0.4%   +3.7pt     0.00   
+    520-539    2.5%     0.1%    0.1%    0.2%   +2.3pt     0.00   
+    540-559    1.5%     0.1%    0.1%    0.2%   +1.3pt     0.00   
+    560-579    0.8%       -       -     0.1%   +0.7pt     0.00   
+       580+    0.9%     0.1%    0.1%    0.2%   +0.7pt     0.00
+
+=== 2026-11-18 03:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 241, 2.72 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    260-279    0.0%     0.9%    0.5%    1.3%   -1.3pt     0.00   
+    280-299    0.2%     3.8%    3.5%    4.1%   -3.9pt     0.00   
+    300-319    1.3%     8.5%    8.0%    9.0%   -7.7pt     0.00   
+    320-339    4.1%    18.1%   17.5%   18.6%  -14.5pt     0.00   
+    340-359    8.5%    24.3%   24.0%   24.6%  -16.1pt     0.00   
+    360-379   12.8%    22.7%   22.6%   22.8%  -10.0pt     0.00   
+    380-399   15.3%    13.0%   12.3%   13.6%   +1.7pt     0.00   
+    400-419   15.3%     6.8%    6.3%    7.2%   +8.1pt     8.86   BUY candidate (meets all 3 rules)
+    420-439   13.3%     2.6%    2.4%    2.8%  +10.5pt    13.65   BUY candidate (meets all 3 rules)
+    440-459   10.4%     1.2%    1.0%    1.4%   +9.0pt     0.00   
+    460-479    7.3%     0.5%    0.5%    0.6%   +6.7pt     0.00   
+    480-499    4.8%     0.3%    0.2%    0.4%   +4.4pt     0.00   
+    500-519    3.0%     0.2%    0.1%    0.3%   +2.7pt     0.00   
+    520-539    1.7%     0.1%    0.1%    0.2%   +1.5pt     0.00   
+    540-559    0.9%       -       -     0.1%   +0.8pt     0.00   
+    560-579    0.5%       -       -     0.1%   +0.4pt     0.00
+
+=== 2026-11-18 07:57 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 257, 2.55 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    280-299    0.0%     3.4%    3.1%    3.6%   -3.6pt     0.00   
+    300-319    0.4%     6.5%    6.0%    7.0%   -6.6pt     0.00   
+    320-339    2.1%    14.1%   13.1%   15.1%  -13.0pt     0.00   
+    340-359    5.9%    21.6%   21.1%   22.2%  -16.3pt     0.00   
+    360-379   10.7%    22.6%   22.2%   22.9%  -12.2pt     0.00   
+    380-399   14.5%    16.3%   16.1%   16.5%   -2.0pt     7.66   held
+    400-419   15.9%     8.6%    8.2%    9.1%   +6.8pt     8.86   BUY candidate (meets all 3 rules)
+    420-439   14.8%     4.4%    4.2%    4.6%  +10.2pt    13.65   BUY candidate (meets all 3 rules)
+    440-459   12.1%     1.9%    1.6%    2.1%  +10.0pt     0.00   
+    460-479    8.9%     0.9%    0.9%    1.0%   +7.9pt     0.00   
+    480-499    6.0%     0.5%    0.4%    0.5%   +5.5pt     0.00   
+    500-519    3.8%     0.2%    0.2%    0.3%   +3.5pt     0.00   
+    520-539    2.2%     0.1%    0.1%    0.2%   +2.0pt     0.00   
+    540-559    1.2%       -       -     0.1%   +1.1pt     0.00   
+    560-579    0.7%       -       -     0.1%   +0.6pt     0.00   
+       580+    0.6%       -       -     0.1%   +0.5pt     0.00
+
+=== 2026-11-18 11:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 264, 2.38 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    280-299    0.0%     2.1%    2.0%    2.2%   -2.2pt     0.00   
+    300-319    0.6%     6.5%    6.0%    7.0%   -6.4pt     0.00   
+    320-339    3.2%    16.4%   15.9%   16.9%  -13.7pt     0.00   
+    340-359    8.1%    23.6%   23.3%   23.9%  -15.8pt     0.00   
+    360-379   13.6%    23.6%   23.6%   23.7%  -10.1pt     0.00   
+    380-399   16.8%    15.4%   15.1%   15.8%   +1.0pt     7.66   held
+    400-419   16.7%     8.4%    8.2%    8.7%   +8.0pt     8.86   BUY candidate (meets all 3 rules)
+    420-439   14.1%     3.5%    3.3%    3.7%  +10.4pt    13.65   BUY candidate (meets all 3 rules)
+    440-459   10.5%     1.4%    1.4%    1.5%   +9.0pt     0.00   
+    460-479    7.0%     0.8%    0.7%    0.8%   +6.2pt     0.00   
+    480-499    4.3%     0.4%    0.3%    0.4%   +3.9pt     0.00   
+    500-519    2.5%     0.1%    0.1%    0.2%   +2.3pt     0.00   
+    520-539    1.3%       -       -     0.1%   +1.2pt     0.00   
+    540-559    0.7%       -       -     0.1%   +0.6pt     0.00
+
+=== 2026-11-18 15:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 275, 2.22 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    300-319    0.1%     2.5%    2.3%    2.6%   -2.5pt     0.00   
+    320-339    1.4%    10.3%    9.5%   11.1%   -9.7pt     0.00   
+    340-359    5.1%    21.4%   20.9%   22.0%  -16.9pt     0.00   
+    360-379   10.7%    23.8%   23.7%   23.9%  -13.2pt     0.00   
+    380-399   15.5%    19.1%   18.9%   19.3%   -3.8pt     7.66   held
+    400-419   17.3%    10.0%    9.9%   10.0%   +7.3pt     8.86   BUY candidate (meets all 3 rules)
+    420-439   15.9%     5.7%    5.2%    6.2%   +9.7pt    13.65   BUY candidate (meets all 3 rules)
+    440-459   12.6%     2.8%    2.5%    3.1%   +9.5pt     0.00   
+    460-479    8.9%     1.2%    1.1%    1.4%   +7.5pt     0.00   
+    480-499    5.7%     0.5%    0.5%    0.6%   +5.1pt     0.00   
+    500-519    3.4%     0.2%    0.2%    0.3%   +3.1pt     0.00   
+    520-539    1.9%       -       -     0.1%   +1.8pt     0.00   
+    540-559    1.0%       -       -     0.1%   +0.9pt     0.00
+
+=== 2026-11-18 19:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 275, 2.05 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    300-319    0.4%     5.8%    5.7%    5.9%   -5.5pt     0.00   
+    320-339    2.8%    15.5%   15.0%   16.0%  -13.2pt     0.00   
+    340-359    8.3%    28.2%   27.9%   28.5%  -20.2pt     0.00   
+    360-379   14.5%    24.3%   24.2%   24.5%  -10.0pt     0.00   
+    380-399   18.0%    15.3%   15.1%   15.6%   +2.4pt     7.66   held
+    400-419   17.5%     7.2%    7.1%    7.4%  +10.1pt     8.86   BUY candidate (meets all 3 rules)
+    420-439   14.3%     2.5%    2.3%    2.7%  +11.6pt    13.65   held
+    440-459   10.1%     1.4%    1.3%    1.4%   +8.7pt     0.00   
+    460-479    6.4%     0.5%    0.4%    0.5%   +5.9pt     0.00   
+    480-499    3.7%     0.1%    0.1%    0.2%   +3.5pt     0.00   
+    500-519    2.0%       -       -     0.2%   +1.8pt     0.00   
+    520-539    1.0%       -       -     0.1%   +0.9pt     0.00   
+    540-559    0.5%       -       -     0.1%   +0.4pt     0.00
+
+=== 2026-11-18 23:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 275, 1.88 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    280-299    0.1%     2.1%    2.0%    2.2%   -2.1pt     0.00   
+    300-319    1.9%    13.3%   12.6%   14.0%  -12.1pt     0.00   
+    320-339    8.3%    24.4%   24.1%   24.7%  -16.4pt     0.00   
+    340-359   16.4%    27.4%   27.0%   27.7%  -11.3pt     0.00   
+    360-379   20.4%    20.3%   20.1%   20.5%   -0.1pt     0.00   
+    380-399   18.9%     9.6%    9.2%   10.0%   +8.9pt     7.66   BUY candidate (meets all 3 rules)
+    400-419   14.2%     3.0%    3.0%    3.1%  +11.1pt     8.86   held
+    420-439    9.2%     1.2%    1.1%    1.3%   +7.9pt    13.65   held
+    440-459    5.3%     0.7%    0.6%    0.7%   +4.6pt     0.00   
+    460-479    2.8%     0.2%    0.2%    0.3%   +2.5pt     0.00   
+    480-499    1.4%     0.1%    0.1%    0.2%   +1.2pt     0.00   
+    500-519    0.6%       -       -     0.1%   +0.5pt     0.00
+
+=== 2026-11-19 04:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 282, 1.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    280-299    0.0%     1.3%    1.1%    1.5%   -1.5pt     0.00   
+    300-319    1.8%    10.8%   10.1%   11.4%   -9.6pt     0.00   
+    320-339    9.2%    24.6%   24.1%   25.0%  -15.8pt     0.00   
+    340-359   18.3%    31.1%   31.0%   31.1%  -12.8pt     0.00   
+    360-379   21.9%    23.6%   23.6%   23.7%   -1.8pt     0.00   
+    380-399   19.1%     8.3%    7.6%    9.0%  +10.1pt     7.66   BUY candidate (meets all 3 rules)
+    400-419   13.5%     2.4%    2.2%    2.5%  +11.0pt     8.86   held
+    420-439    8.1%     0.9%    0.8%    0.9%   +7.2pt    13.65   held
+    440-459    4.4%     0.5%    0.4%    0.5%   +3.9pt     0.00   
+    460-479    2.2%     0.2%    0.2%    0.3%   +1.9pt     0.00   
+    480-499    1.0%     0.1%    0.1%    0.2%   +0.8pt     0.00
+
+=== 2026-11-19 08:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 304, 1.54 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    300-319    0.0%     0.9%    0.7%    1.1%   -1.1pt     0.00   
+    320-339    2.3%    11.4%   10.5%   12.4%  -10.1pt     0.00   
+    340-359   11.2%    24.9%   24.4%   25.5%  -14.3pt     0.00   
+    360-379   20.6%    34.0%   33.9%   34.0%  -13.4pt     0.00   
+    380-399   22.7%    17.3%   16.5%   18.1%   +4.6pt     7.66   BUY candidate (meets all 3 rules)
+    400-419   18.3%     6.9%    6.6%    7.1%  +11.2pt     8.86   BUY candidate (meets all 3 rules)
+    420-439   12.0%     2.4%    2.3%    2.4%   +9.6pt    13.65   held
+    440-459    6.7%     0.9%    0.8%    0.9%   +5.8pt     0.00   
+    460-479    3.4%     0.4%    0.3%    0.4%   +3.0pt     0.00   
+    480-499    1.6%     0.1%    0.1%    0.2%   +1.4pt     0.00   
+    500-519    0.7%       -       -     0.1%   +0.6pt     0.00
+
+=== 2026-11-19 12:06 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 319, 1.37 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    320-339    0.7%     3.0%    2.7%    3.3%   -2.6pt     0.00   
+    340-359    8.7%    12.1%   11.4%   12.8%   -4.1pt     0.00   
+    360-379   21.3%    39.1%   38.9%   39.3%  -18.0pt     0.00   
+    380-399   25.1%    31.8%   31.7%   31.8%   -6.7pt     0.00   
+    400-419   20.0%    10.4%    9.9%   10.9%   +9.1pt     8.86   BUY candidate (meets all 3 rules)
+    420-439   12.4%     4.2%    4.1%    4.3%   +8.1pt    13.65   held
+    440-459    6.6%     1.4%    1.2%    1.6%   +5.0pt     0.00   
+    460-479    3.1%     0.4%    0.3%    0.4%   +2.7pt     0.00   
+    480-499    1.3%     0.1%    0.1%    0.2%   +1.1pt     0.00   
+    500-519    0.5%       -       -     0.1%   +0.4pt     0.00
+
+=== 2026-11-19 16:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 325, 1.21 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    320-339    0.2%     1.8%    1.7%    1.9%   -1.7pt     0.00   
+    340-359    6.5%    11.5%   11.1%   12.0%   -5.5pt     0.00   
+    360-379   20.1%    34.5%   33.9%   35.0%  -14.9pt     0.00   
+    380-399   25.9%    32.0%   31.9%   32.2%   -6.3pt     0.00   
+    400-419   21.3%    12.6%   11.8%   13.3%   +8.0pt     8.86   BUY candidate (meets all 3 rules)
+    420-439   13.4%     4.7%    4.5%    4.8%   +8.6pt    13.65   held
+    440-459    7.0%     1.9%    1.8%    2.0%   +5.0pt     0.00   
+    460-479    3.3%     0.7%    0.6%    0.7%   +2.6pt     0.00   
+    480-499    1.4%     0.1%    0.1%    0.2%   +1.2pt     0.00   
+    500-519    0.5%       -       -     0.1%   +0.4pt     0.00
+
+=== 2026-11-19 20:04 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 325, 1.04 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    320-339    1.0%     4.0%    3.7%    4.3%   -3.3pt     0.00   
+    340-359   14.0%    19.1%   18.8%   19.4%   -5.4pt     0.00   
+    360-379   28.0%    39.6%   39.6%   39.7%  -11.7pt     0.00   
+    380-399   26.1%    26.8%   26.1%   27.4%   -1.3pt     0.00   
+    400-419   16.6%     6.2%    5.3%    7.2%   +9.4pt     8.86   BUY candidate (meets all 3 rules)
+    420-439    8.4%     2.1%    1.6%    2.7%   +5.7pt    13.65   held
+    440-459    3.7%     0.7%    0.5%    0.8%   +2.9pt     0.00   
+    460-479    1.5%     0.1%    0.1%    0.2%   +1.3pt     0.00   
+    480-499    0.5%       -       -     0.1%   +0.4pt     0.00
+
+=== 2026-11-20 00:04 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 333, 0.87 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    320-339    0.6%     1.9%    1.7%    2.1%   -1.5pt     0.00   
+    340-359   20.8%    20.3%   19.9%   20.7%   +0.1pt     0.00   
+    360-379   34.9%    49.4%   48.9%   49.8%  -14.9pt     0.00   
+    380-399   24.5%    24.4%   24.4%   24.5%   +0.0pt     0.00   
+    400-419   12.0%     4.1%    4.0%    4.2%   +7.8pt     8.86   held
+    420-439    4.8%     1.1%    1.1%    1.2%   +3.6pt    13.65   held
+    440-459    1.7%     0.2%    0.2%    0.3%   +1.4pt     0.00   
+    460-479    0.5%     0.1%    0.1%    0.2%   +0.3pt     0.00
+
+=== 2026-11-20 03:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 333, 0.72 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    320-339    2.0%     3.4%    3.3%    3.5%   -1.5pt     0.00   
+    340-359   32.7%    29.9%   29.9%   30.0%   +2.7pt     0.00   
+    360-379   35.7%    44.5%   44.1%   44.9%   -9.2pt     0.00   
+    380-399   18.7%    15.2%   14.3%   16.2%   +2.5pt     5.99   held
+    400-419    7.3%     3.5%    3.3%    3.6%   +3.7pt     8.86   held
+    420-439    2.5%     0.8%    0.7%    0.8%   +1.7pt    13.65   held
+    440-459    0.8%       -       -     0.1%   +0.7pt     0.00
+
+=== 2026-11-20 08:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 338, 0.55 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    320-339    0.8%     0.7%    0.6%    0.8%   -0.0pt     0.00   
+    340-359   43.3%    43.2%   42.7%   43.8%   -0.5pt     5.01   held
+    360-379   35.9%    45.6%   45.5%   45.6%   -9.7pt     0.00   
+    380-399   14.1%     8.0%    7.5%    8.4%   +5.7pt     5.99   BUY candidate (meets all 3 rules)
+    400-419    4.4%     1.4%    1.2%    1.5%   +2.9pt     8.86   held
+    420-439    1.2%     0.4%    0.3%    0.4%   +0.8pt    13.65   held
+
+=== 2026-11-20 12:01 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 338, 0.37 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    320-339    8.4%     7.7%    7.6%    7.8%   +0.6pt     0.00   
+    340-359   68.2%    69.0%   68.9%   69.0%   -0.8pt     0.00   
+    360-379   18.4%    19.1%   19.0%   19.1%   -0.7pt     0.00   
+    380-399    4.0%     2.8%    2.5%    3.0%   +1.0pt     5.99   held
+    400-419    0.8%     0.5%    0.4%    0.5%   +0.3pt     8.86   held
+    420-439    0.2%       -       -     0.1%   +0.1pt    13.65   held
+
+=== 2026-11-20 16:07 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 346, 0.21 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    340-359   69.8%    80.0%   79.5%   80.5%  -10.7pt     0.00   
+    360-379   24.7%    18.7%   18.1%   19.3%   +5.4pt     0.00   BUY candidate (meets all 3 rules)
+    380-399    4.5%     1.6%    1.4%    1.8%   +2.7pt     5.99   held
+    400-419    0.8%     0.1%    0.1%    0.2%   +0.6pt     8.86   held
+    420-439    0.2%       -       -     0.1%   +0.1pt    13.65   held
+
+=== 2026-11-20 20:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 347, 0.04 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    340-359   92.8%    93.5%   92.3%   94.8%   -2.0pt     0.00   
+    360-379    6.4%     5.9%    4.4%    7.5%   -1.1pt     5.48   held
+    380-399    0.7%     0.1%    0.1%    0.2%   +0.5pt     5.99   held
+    400-419    0.1%       -       -     0.1%   -0.0pt     8.86   held
+    420-439    0.0%       -       -     0.1%   -0.1pt    13.65   held
+
+------------------------------------------------------------------------------------------------
+Market C  —  elon-musk-of-tweets-november-17-november-24-2026
+Tables: 2026-11-20 23:59 through 2026-11-24 20:00 Tbilisi.
+Saved tables in this section: 24
+------------------------------------------------------------------------------------------------
+
+=== 2026-11-20 23:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 137, 3.88 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    2.3%     1.2%    1.1%    1.4%   +0.9pt     0.00   
+    200-219    6.8%     2.5%    2.2%    2.7%   +4.1pt     0.00   
+    220-239   12.3%     5.0%    4.9%    5.1%   +7.2pt     0.00   
+    240-259   16.0%    10.5%   10.0%   11.0%   +5.0pt     0.00   BUY candidate (meets all 3 rules)
+    260-279   16.6%    18.0%   17.0%   19.0%   -2.4pt     0.00   
+    280-299   14.6%    19.0%   18.0%   20.0%   -5.4pt     0.00   
+    300-319   11.3%    18.0%   17.0%   19.0%   -7.7pt     0.00   
+    320-339    7.9%    12.0%   11.0%   13.0%   -5.1pt     0.00   
+    340-359    5.1%     7.5%    7.0%    8.0%   -2.9pt     0.00   
+    360-379    3.1%     5.2%    4.9%    5.5%   -2.4pt     0.00   
+    380-399    1.8%     2.8%    2.5%    3.0%   -1.2pt     0.00   
+    400-419    1.0%     1.4%    1.3%    1.6%   -0.6pt     0.00   
+    420-439    0.5%     0.9%    0.8%    0.9%   -0.4pt     0.00
+
+=== 2026-11-21 04:07 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 137, 3.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    160-179    0.7%     0.2%    0.2%    0.3%   +0.4pt     0.00   
+    180-199    4.1%     1.4%    1.3%    1.5%   +2.6pt     0.00   
+    200-219   10.2%     3.8%    3.5%    4.0%   +6.2pt     0.00   
+    220-239   15.7%     9.3%    8.6%   10.0%   +5.7pt     0.00   BUY candidate (meets all 3 rules)
+    240-259   17.8%    16.5%   15.0%   18.0%   -0.2pt     0.00   
+    260-279   16.3%    18.0%   17.0%   19.0%   -2.7pt     0.00   
+    280-299   12.9%    21.0%   20.0%   22.0%   -9.1pt     0.00   
+    300-319    9.0%    17.0%   16.0%   18.0%   -9.0pt     0.00   
+    320-339    5.8%     7.5%    7.0%    8.0%   -2.2pt     0.00   
+    340-359    3.4%     5.5%    5.0%    6.0%   -2.6pt     0.00   
+    360-379    1.9%     3.0%    2.6%    3.4%   -1.5pt     0.00   
+    380-399    1.0%     1.8%    1.8%    1.9%   -0.9pt     0.00   
+    400-419    0.5%     0.9%    0.9%    1.0%   -0.5pt     0.00
+
+=== 2026-11-21 08:06 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 137, 3.54 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    160-179    2.5%     0.4%    0.3%    0.4%   +2.1pt     0.00   
+    180-199    9.3%     2.6%    2.3%    3.0%   +6.3pt     0.00   
+    200-219   16.5%     6.3%    6.2%    6.4%  +10.1pt     0.00   BUY candidate (meets all 3 rules)
+    220-239   19.4%    12.2%   11.6%   12.9%   +6.5pt     0.00   BUY candidate (meets all 3 rules)
+    240-259   17.7%    15.5%   15.0%   16.0%   +1.7pt     0.00   
+    260-279   13.5%    18.0%   17.0%   19.0%   -5.5pt     0.00   
+    280-299    9.1%    17.5%   17.0%   18.0%   -8.9pt     0.00   
+    300-319    5.5%    14.5%   14.0%   15.0%   -9.5pt     0.00   
+    320-339    3.1%     6.5%    6.0%    7.0%   -3.9pt     0.00   
+    340-359    1.6%     4.5%    4.0%    5.0%   -3.4pt     0.00   
+    360-379    0.8%     2.4%    2.3%    2.5%   -1.7pt     0.00   
+    380-399    0.4%     1.4%    1.3%    1.4%   -1.0pt     0.00
+
+=== 2026-11-21 12:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 145, 3.38 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    160-179    2.1%     0.5%    0.4%    0.7%   +1.4pt     0.00   
+    180-199    9.5%     3.4%    2.9%    3.9%   +5.6pt     0.00   
+    200-219   17.8%     6.8%    5.7%    7.9%   +9.9pt     0.00   BUY candidate (meets all 3 rules)
+    220-239   20.7%    11.9%   10.9%   13.0%   +7.7pt     0.00   BUY candidate (meets all 3 rules)
+    240-259   18.2%    17.5%   17.0%   18.0%   +0.2pt     0.00   
+    260-279   13.3%    17.5%   17.0%   18.0%   -4.7pt     0.00   
+    280-299    8.4%    14.5%   14.0%   15.0%   -6.6pt     0.00   
+    300-319    4.9%    11.5%   11.0%   12.0%   -7.1pt     0.00   
+    320-339    2.6%     6.5%    6.0%    7.0%   -4.4pt     0.00   
+    340-359    1.3%     4.5%    4.0%    5.0%   -3.7pt     0.00   
+    360-379    0.6%     2.2%    2.0%    2.4%   -1.8pt     0.00   
+    380-399    0.3%     1.2%    1.0%    1.5%   -1.2pt     0.00
+
+=== 2026-11-21 16:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 162, 3.22 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    1.8%     0.8%    0.6%    0.9%   +0.9pt     0.00   
+    200-219    8.5%     1.8%    1.5%    2.0%   +6.5pt     0.00   
+    220-239   16.5%     4.8%    4.5%    5.0%  +11.5pt     0.00   BUY candidate (meets all 3 rules)
+    240-259   20.2%    11.0%   10.0%   12.0%   +8.2pt     0.00   BUY candidate (meets all 3 rules)
+    260-279   18.5%    17.5%   17.0%   18.0%   +0.5pt     0.00   
+    280-299   14.0%    21.5%   21.0%   22.0%   -8.0pt     0.00   
+    300-319    9.2%    18.0%   17.0%   19.0%   -9.8pt     0.00   
+    320-339    5.4%     9.5%    9.0%   10.0%   -4.6pt     0.00   
+    340-359    3.0%     7.5%    7.0%    8.0%   -5.0pt     0.00   
+    360-379    1.5%     4.1%    3.9%    4.4%   -2.9pt     0.00   
+    380-399    0.7%     2.4%    2.3%    2.4%   -1.7pt     0.00   
+    400-419    0.3%     1.2%    1.2%    1.3%   -1.0pt     0.00
+
+=== 2026-11-21 19:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 162, 3.05 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    2.8%     0.5%    0.4%    0.7%   +2.1pt     0.00   
+    200-219   11.0%     1.8%    1.5%    2.1%   +8.9pt     0.00   
+    220-239   19.0%     4.6%    4.2%    5.0%  +14.0pt     0.00   BUY candidate (meets all 3 rules)
+    240-259   21.1%    12.5%   12.0%   13.0%   +8.1pt     0.00   BUY candidate (meets all 3 rules)
+    260-279   17.7%    19.5%   19.0%   20.0%   -2.3pt     0.00   
+    280-299   12.4%    23.5%   23.0%   24.0%  -11.6pt     0.00   
+    300-319    7.6%    18.5%   18.0%   19.0%  -11.4pt     0.00   
+    320-339    4.2%    10.5%   10.0%   11.0%   -6.8pt     0.00   
+    340-359    2.2%     6.0%    5.0%    7.0%   -4.8pt     0.00   
+    360-379    1.1%     3.4%    3.1%    3.7%   -2.6pt     0.00   
+    380-399    0.5%     1.7%    1.6%    1.7%   -1.2pt     0.00   
+    400-419    0.2%     0.9%    0.9%    1.0%   -0.8pt     0.00
+
+=== 2026-11-22 00:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 167, 2.87 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    3.5%     0.2%    0.2%    0.3%   +3.2pt     0.00   
+    200-219   14.1%     3.4%    3.1%    3.7%  +10.4pt    38.02   held
+    220-239   22.4%     9.4%    8.9%    9.9%  +12.5pt    15.61   BUY candidate (meets all 3 rules)
+    240-259   22.1%    17.0%   16.0%   18.0%   +4.1pt     5.99   BUY candidate (meets all 3 rules)
+    260-279   16.6%    22.5%   22.0%   23.0%   -6.4pt     0.00   
+    280-299   10.4%    22.5%   22.0%   23.0%  -12.6pt     0.00   
+    300-319    5.7%    15.0%   14.0%   16.0%  -10.3pt     0.00   
+    320-339    2.8%     7.0%    6.0%    8.0%   -5.2pt     0.00   
+    340-359    1.3%     3.5%    3.1%    3.9%   -2.6pt     0.00   
+    360-379    0.6%     2.1%    1.9%    2.3%   -1.7pt     0.00   
+    380-399    0.2%     1.0%    0.9%    1.1%   -0.9pt     0.00
+
+=== 2026-11-22 04:01 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 176, 2.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    1.2%     0.1%    0.1%    0.2%   +1.0pt     0.00   
+    200-219    9.7%     1.5%    1.2%    1.7%   +8.0pt    38.02   held
+    220-239   20.8%     7.7%    7.0%    8.4%  +12.4pt    15.61   BUY candidate (meets all 3 rules)
+    240-259   23.7%    18.0%   17.0%   19.0%   +4.7pt     5.99   BUY candidate (meets all 3 rules)
+    260-279   19.1%    25.5%   25.0%   26.0%   -6.9pt     0.00   
+    280-299   12.4%    23.0%   22.0%   24.0%  -11.6pt     0.00   
+    300-319    6.9%    14.0%   13.0%   15.0%   -8.1pt     0.00   
+    320-339    3.5%     6.5%    6.0%    7.0%   -3.5pt     0.00   
+    340-359    1.6%     3.3%    3.1%    3.5%   -1.9pt     0.00   
+    360-379    0.7%     1.8%    1.6%    1.9%   -1.2pt     0.00   
+    380-399    0.3%     0.9%    0.8%    1.0%   -0.7pt     0.00
+
+=== 2026-11-22 08:04 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 193, 2.54 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    1.8%     0.2%    0.2%    0.3%   +1.5pt    38.02   held
+    220-239   11.5%     1.7%    1.5%    1.9%   +9.6pt    15.61   held
+    240-259   22.0%     7.5%    7.0%    8.0%  +14.0pt     5.99   BUY candidate (meets all 3 rules)
+    260-279   23.6%    20.0%   19.0%   21.0%   +2.6pt     0.00   
+    280-299   18.3%    26.5%   26.0%   27.0%   -8.7pt     0.00   
+    300-319   11.4%    24.5%   24.0%   25.0%  -13.6pt     0.00   
+    320-339    6.2%    11.0%   10.0%   12.0%   -5.8pt     0.00   
+    340-359    3.0%     5.8%    5.5%    6.0%   -3.0pt     0.00   
+    360-379    1.3%     3.0%    2.7%    3.3%   -2.0pt     0.00   
+    380-399    0.6%     1.2%    1.1%    1.4%   -0.8pt     0.00
+
+=== 2026-11-22 11:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 193, 2.38 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    3.2%     0.2%    0.2%    0.3%   +2.9pt    38.02   held
+    220-239   16.1%     3.2%    2.9%    3.5%  +12.6pt    15.61   BUY candidate (meets all 3 rules)
+    240-259   25.4%    11.0%   10.0%   12.0%  +13.4pt     5.99   BUY candidate (meets all 3 rules)
+    260-279   23.3%    25.5%   25.0%   26.0%   -2.7pt     0.00   
+    280-299   15.8%    28.0%   27.0%   29.0%  -13.2pt     0.00   
+    300-319    8.8%    19.5%   19.0%   20.0%  -11.2pt     0.00   
+    320-339    4.3%     8.5%    8.0%    9.0%   -4.7pt     0.00   
+    340-359    1.9%     3.4%    3.2%    3.5%   -1.6pt     0.00   
+    360-379    0.8%     1.8%    1.7%    1.8%   -1.0pt     0.00
+
+=== 2026-11-22 15:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 203, 2.22 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.6%     0.1%    0.1%    0.2%   +0.4pt    38.02   held
+    220-239    9.9%     0.9%    0.8%    0.9%   +9.0pt    15.61   held
+    240-259   23.3%     7.0%    6.0%    8.0%  +15.3pt     5.99   BUY candidate (meets all 3 rules)
+    260-279   25.7%    22.0%   21.0%   23.0%   +2.7pt     0.00   
+    280-299   19.2%    28.5%   28.0%   29.0%   -9.8pt     0.00   
+    300-319   11.3%    24.0%   23.0%   25.0%  -13.7pt     0.00   
+    320-339    5.7%    10.5%   10.0%   11.0%   -5.3pt     0.00   
+    340-359    2.6%     5.4%    5.0%    5.7%   -3.1pt     0.00   
+    360-379    1.1%     2.4%    2.1%    2.7%   -1.6pt     0.00   
+    380-399    0.4%     0.9%    0.8%    1.0%   -0.6pt     0.00
+
+=== 2026-11-22 20:04 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 216, 2.04 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -     0.1%   -0.1pt    38.02   held
+    220-239    2.4%     0.3%    0.2%    0.4%   +2.0pt    15.61   held
+    240-259   15.3%     3.0%    2.9%    3.2%  +12.1pt     5.99   held
+    260-279   25.9%    16.5%   16.0%   17.0%   +8.9pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   24.2%    25.5%   25.0%   26.0%   -1.8pt     0.00   
+    300-319   16.2%    28.5%   28.0%   29.0%  -12.8pt     0.00   
+    320-339    8.9%    14.5%   14.0%   15.0%   -6.1pt     0.00   
+    340-359    4.2%     6.3%    6.1%    6.6%   -2.4pt     0.00   
+    360-379    1.8%     2.5%    2.4%    2.5%   -0.7pt     0.00   
+    380-399    0.7%     0.9%    0.8%    0.9%   -0.2pt     0.00
+
+=== 2026-11-23 00:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 218, 1.87 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -     0.1%   -0.1pt    38.02   held
+    220-239    6.0%     0.3%    0.2%    0.4%   +5.6pt    15.61   held
+    240-259   25.3%     3.8%    3.6%    3.9%  +21.4pt     5.99   BUY candidate (meets all 3 rules)
+    260-279   29.7%    18.5%   18.0%   19.0%  +10.7pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   20.5%    29.5%   29.0%   30.0%   -9.5pt     0.00   
+    300-319   10.8%    25.5%   25.0%   26.0%  -15.2pt     0.00   
+    320-339    4.8%    13.5%   13.0%   14.0%   -9.2pt     0.00   
+    340-359    1.9%     4.6%    4.5%    4.7%   -2.8pt     0.00   
+    360-379    0.7%     2.0%    1.8%    2.2%   -1.5pt     0.00
+
+=== 2026-11-23 03:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 238, 1.72 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -     0.1%   -0.1pt    15.61   held
+    240-259    5.6%     0.4%    0.3%    0.4%   +5.2pt     5.99   held
+    260-279   24.8%     2.9%    2.9%    3.0%  +21.8pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   29.9%    20.5%   20.0%   21.0%   +8.9pt     5.03   BUY candidate (meets all 3 rules)
+    300-319   20.9%    35.5%   35.0%   36.0%  -15.1pt     0.00   
+    320-339   11.0%    29.0%   28.0%   30.0%  -19.0pt     0.00   
+    340-359    4.8%     8.7%    8.2%    9.2%   -4.4pt     0.00   
+    360-379    1.9%     2.9%    2.8%    2.9%   -1.0pt     0.00   
+    380-399    0.7%     0.9%    0.8%    0.9%   -0.2pt     0.00
+
+=== 2026-11-23 07:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 247, 1.55 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    1.6%     0.2%    0.2%    0.3%   +1.3pt     5.99   held
+    260-279   20.1%     3.4%    2.8%    3.9%  +16.2pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   32.1%    17.5%   17.0%   18.0%  +14.1pt     5.03   BUY candidate (meets all 3 rules)
+    300-319   24.3%    39.5%   39.0%   40.0%  -15.7pt     0.00   
+    320-339   13.0%    29.5%   29.0%   30.0%  -17.0pt     0.00   
+    340-359    5.7%     8.6%    8.4%    8.9%   -3.2pt     0.00   
+    360-379    2.2%     2.6%    2.5%    2.6%   -0.4pt     0.00   
+    380-399    0.8%     0.9%    0.8%    0.9%   -0.1pt     0.00
+
+=== 2026-11-23 11:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 248, 1.38 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    3.0%     1.2%    1.1%    1.4%   +1.6pt     5.99   held
+    260-279   28.0%     7.8%    7.5%    8.0%  +20.0pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   33.8%    26.5%   26.0%   27.0%   +6.8pt     5.03   BUY candidate (meets all 3 rules)
+    300-319   20.7%    39.5%   39.0%   40.0%  -19.3pt     0.00   
+    320-339    9.3%    20.0%   19.0%   21.0%  -11.7pt     0.00   
+    340-359    3.5%     4.7%    4.5%    4.9%   -1.4pt     0.00   
+    360-379    1.2%     1.3%    1.2%    1.4%   -0.2pt     0.00
+
+=== 2026-11-23 15:57 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 248, 1.22 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    5.9%     1.2%    1.1%    1.4%   +4.5pt     5.99   held
+    260-279   35.8%    12.6%   12.2%   13.0%  +22.8pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   32.5%    33.0%   32.0%   34.0%   -1.5pt     5.03   held
+    300-319   16.4%    34.0%   33.0%   35.0%  -18.6pt     0.00   
+    320-339    6.4%    15.5%   15.0%   16.0%   -9.6pt     0.00   
+    340-359    2.2%     3.6%    3.5%    3.6%   -1.4pt     0.00   
+    360-379    0.7%     0.9%    0.9%    1.0%   -0.3pt     0.00
+
+=== 2026-11-23 20:05 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 257, 1.04 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    0.3%       -       -     0.1%   +0.2pt     5.99   held
+    260-279   27.9%     5.2%    4.9%    5.5%  +22.4pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   38.4%    42.5%   41.0%   44.0%   -5.6pt     5.03   held
+    300-319   21.1%    34.5%   34.0%   35.0%  -13.9pt     0.00   
+    320-339    8.3%    15.5%   15.0%   16.0%   -7.7pt     0.00   
+    340-359    2.8%     2.5%    2.4%    2.5%   +0.3pt     0.00   
+    360-379    0.8%     0.8%    0.7%    0.9%   -0.1pt     0.00
+
+=== 2026-11-24 00:06 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 270, 0.87 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    0.0%       -       -       -         -     5.99   held
+    260-279    9.7%     2.4%    2.2%    2.5%   +7.2pt     6.39   held
+    280-299   45.3%    32.5%   32.0%   33.0%  +12.3pt     5.01   BUY candidate (meets all 3 rules)
+    300-319   28.9%    42.5%   42.0%   43.0%  -14.1pt     0.00   
+    320-339   11.2%    15.5%   15.0%   16.0%   -4.8pt     0.00   
+    340-359    3.5%     3.2%    2.6%    3.8%   -0.3pt     0.00   
+    360-379    1.0%     0.8%    0.7%    0.8%   +0.2pt     0.00
+
+=== 2026-11-24 03:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 270, 0.72 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    0.0%       -       -       -         -     5.99   held
+    260-279   18.2%     5.2%    4.6%    5.9%  +12.3pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   50.0%    49.5%   49.0%   50.0%   -0.0pt     5.01   held
+    300-319   22.4%    34.5%   34.0%   35.0%  -12.6pt     0.00   
+    320-339    7.0%     8.5%    8.0%    9.0%   -2.0pt     0.00   
+    340-359    1.9%     1.8%    1.6%    1.9%   -0.0pt     0.00
+
+=== 2026-11-24 08:02 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 273, 0.54 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    0.0%       -       -       -         -     5.99   held
+    260-279   22.4%     9.2%    8.9%    9.6%  +12.8pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   54.9%    62.0%   61.0%   63.0%   -8.1pt     0.00   
+    300-319   17.3%    23.5%   23.0%   24.0%   -6.7pt     0.00   
+    320-339    4.2%     4.5%    4.0%    5.0%   -0.8pt     0.00   
+    340-359    0.9%     0.7%    0.6%    0.7%   +0.2pt     0.00
+
+=== 2026-11-24 12:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 273, 0.37 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    0.0%       -       -       -         -     5.99   held
+    260-279   44.6%    26.8%   26.6%   26.9%  +17.7pt     6.39   BUY candidate (meets all 3 rules)
+    280-299   45.3%    62.5%   62.0%   63.0%  -17.7pt     0.00   
+    300-319    8.3%     9.5%    9.0%   10.0%   -1.7pt     0.00   
+    320-339    1.5%     1.6%    1.5%    1.6%   -0.1pt     0.00
+
+=== 2026-11-24 16:07 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 276, 0.21 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    0.0%       -       -       -         -     5.99   held
+    260-279   45.4%    43.1%   41.4%   44.8%   +0.6pt     6.39   held
+    280-299   47.6%    48.5%   47.0%   50.0%   -2.4pt     0.00   
+    300-319    5.9%     6.0%    5.0%    7.0%   -1.1pt     0.00   
+    320-339    0.9%     0.5%    0.4%    0.5%   +0.4pt     0.00
+
+=== 2026-11-24 20:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 279, 0.05 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.0%       -       -       -         -    38.02   held
+    220-239    0.0%       -       -       -         -    15.61   held
+    240-259    0.0%       -       -       -         -     5.99   held
+    260-279   55.5%    27.2%   26.3%   28.0%  +27.5pt     5.00   BUY candidate (meets all 3 rules)
+    280-299   42.4%    71.5%   71.0%   72.0%  -29.6pt     0.00   
+    300-319    1.9%     0.5%    0.4%    0.6%   +1.3pt     0.00
+
+------------------------------------------------------------------------------------------------
+Market D  —  elon-musk-of-tweets-november-20-november-27-2026
+Tables: 2026-11-25 00:00 through 2026-11-28 11:58 Tbilisi.
+From 2026-11-26 12:00 onward the table is the frozen snapshot (219 tweets, 1.42 days left).
+Saved tables in this section: 22
+------------------------------------------------------------------------------------------------
+
+=== 2026-11-25 00:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 156, 2.88 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    0.9%     1.7%    1.5%    1.8%   -0.9pt     0.00   
+    200-219    4.8%     7.6%    6.8%    8.3%   -3.5pt     0.00   
+    220-239   11.3%    14.0%   13.9%   14.0%   -2.7pt     0.00   
+    240-259   16.8%    21.5%   21.0%   22.0%   -5.2pt     0.00   
+    260-279   18.3%    23.5%   23.0%   24.0%   -5.7pt     0.00   
+    280-299   16.2%    18.5%   18.0%   19.0%   -2.8pt     0.00   
+    300-319   12.3%     8.5%    8.0%    9.0%   +3.3pt     0.00   
+    320-339    8.3%     4.5%    4.0%    5.0%   +3.3pt     0.00   
+    340-359    5.1%     2.1%    2.1%    2.2%   +2.9pt     0.00   
+    360-379    2.9%     0.9%    0.8%    0.9%   +2.0pt     0.00   
+    380-399    1.6%     0.5%    0.4%    0.5%   +1.1pt     0.00   
+    400-419    0.8%     0.4%    0.3%    0.4%   +0.4pt     0.00
+
+=== 2026-11-25 04:05 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 158, 2.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    2.2%     2.6%    2.3%    2.9%   -0.7pt     0.00   
+    200-219    9.0%     8.1%    8.0%    8.1%   +0.9pt     0.00   
+    220-239   16.5%    15.9%   15.4%   16.4%   +0.1pt     0.00   
+    240-259   19.8%    22.0%   21.0%   23.0%   -3.2pt     0.00   
+    260-279   18.1%    22.5%   22.0%   23.0%   -4.9pt     0.00   
+    280-299   13.7%    15.0%   14.0%   16.0%   -2.3pt     0.00   
+    300-319    9.1%     8.5%    8.0%    9.0%   +0.1pt     0.00   
+    320-339    5.5%     3.9%    3.6%    4.2%   +1.3pt     0.00   
+    340-359    3.0%     1.9%    1.6%    2.1%   +0.9pt     0.00   
+    360-379    1.6%     0.8%    0.7%    0.9%   +0.7pt     0.00   
+    380-399    0.8%     0.4%    0.3%    0.4%   +0.4pt     0.00
+
+=== 2026-11-25 07:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 166, 2.55 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    1.1%     0.9%    0.7%    1.2%   -0.1pt     0.00   
+    200-219    6.6%     6.5%    6.0%    6.9%   -0.3pt     0.00   
+    220-239   14.9%    12.8%   12.6%   13.1%   +1.8pt     0.00   
+    240-259   19.9%    26.0%   25.0%   27.0%   -7.1pt     0.00   
+    260-279   19.2%    23.0%   22.0%   24.0%   -4.8pt     0.00   
+    280-299   15.1%    16.0%   15.0%   17.0%   -1.9pt     0.00   
+    300-319   10.2%    10.5%   10.0%   11.0%   -0.8pt     0.00   
+    320-339    6.2%     3.9%    3.6%    4.2%   +2.0pt     0.00   
+    340-359    3.4%     1.9%    1.7%    2.1%   +1.3pt     0.00   
+    360-379    1.8%     0.9%    0.8%    1.1%   +0.7pt     0.00   
+    380-399    0.9%     0.4%    0.3%    0.4%   +0.5pt     0.00
+
+=== 2026-11-25 11:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 181, 2.38 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    1.5%     1.6%    1.5%    1.6%   -0.1pt     0.00   
+    220-239    7.6%     9.0%    8.3%    9.7%   -2.1pt     0.00   
+    240-259   15.8%    21.5%   21.0%   22.0%   -6.2pt     0.00   
+    260-279   20.1%    25.5%   25.0%   26.0%   -5.9pt     0.00   
+    280-299   19.0%    20.5%   20.0%   21.0%   -2.0pt     0.00   
+    300-319   14.6%    12.5%   12.0%   13.0%   +1.6pt     0.00   
+    320-339    9.6%     5.8%    5.3%    6.3%   +3.3pt     0.00   
+    340-359    5.7%     2.6%    2.3%    2.8%   +2.9pt     0.00   
+    360-379    3.1%     1.0%    1.0%    1.1%   +2.0pt     0.00   
+    380-399    1.6%     0.4%    0.3%    0.4%   +1.2pt     0.00   
+    400-419    0.7%     0.2%    0.2%    0.3%   +0.4pt     0.00
+
+=== 2026-11-25 16:01 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 188, 2.21 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    0.6%     0.9%    0.8%    0.9%   -0.3pt     0.00   
+    220-239    5.0%     6.6%    6.4%    6.8%   -1.8pt     0.00   
+    240-259   13.4%    21.5%   21.0%   22.0%   -8.6pt     0.00   
+    260-279   19.6%    28.5%   28.0%   29.0%   -9.4pt     0.00   
+    280-299   20.1%    23.5%   23.0%   24.0%   -3.9pt     0.00   
+    300-319   16.3%    12.5%   12.0%   13.0%   +3.3pt     7.62   BUY candidate (meets all 3 rules)
+    320-339   11.1%     5.4%    5.3%    5.5%   +5.6pt     0.00   
+    340-359    6.7%     2.4%    2.2%    2.5%   +4.2pt     0.00   
+    360-379    3.7%     0.9%    0.9%    1.0%   +2.7pt     0.00   
+    380-399    1.9%     0.4%    0.3%    0.4%   +1.5pt     0.00   
+    400-419    0.9%     0.2%    0.2%    0.3%   +0.6pt     0.00
+
+=== 2026-11-25 20:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 205, 2.04 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    1.1%     1.2%    1.1%    1.3%   -0.2pt     0.00   
+    240-259    6.9%     8.5%    8.0%    9.0%   -2.1pt     0.00   
+    260-279   15.8%    24.5%   24.0%   25.0%   -9.2pt     0.00   
+    280-299   20.8%    30.5%   30.0%   31.0%  -10.2pt     0.00   
+    300-319   19.7%    18.5%   18.0%   19.0%   +0.7pt     7.62   held
+    320-339   15.0%     9.6%    9.5%    9.7%   +5.3pt     0.00   
+    340-359    9.7%     4.5%    4.4%    4.6%   +5.1pt     0.00   
+    360-379    5.6%     1.6%    1.5%    1.6%   +4.0pt     0.00   
+    380-399    2.9%     0.5%    0.5%    0.6%   +2.3pt     0.00   
+    400-419    1.4%     0.5%    0.4%    0.5%   +0.9pt     0.00   
+    420-439    0.7%     0.2%    0.2%    0.3%   +0.4pt     0.00
+
+=== 2026-11-26 00:02 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 212, 1.87 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    1.5%     1.0%    1.0%    1.1%   +0.4pt     0.00   
+    240-259   10.0%     9.5%    9.0%   10.0%   -0.0pt     0.00   
+    260-279   20.4%    28.5%   28.0%   29.0%   -8.6pt     0.00   
+    280-299   23.3%    29.5%   29.0%   30.0%   -6.7pt     0.00   
+    300-319   19.0%    18.5%   18.0%   19.0%   -0.0pt     7.62   held
+    320-339   12.5%     7.8%    7.8%    7.9%   +4.6pt     0.00   
+    340-359    7.0%     2.4%    2.3%    2.4%   +4.6pt     0.00   
+    360-379    3.6%     0.9%    0.9%    1.0%   +2.6pt     0.00   
+    380-399    1.7%     0.5%    0.4%    0.5%   +1.2pt     0.00   
+    400-419    0.7%     0.1%    0.1%    0.2%   +0.5pt     0.00
+
+=== 2026-11-26 04:02 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 214, 1.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    2.1%     1.4%    1.3%    1.5%   +0.6pt     0.00   
+    240-259   13.2%    11.5%   11.0%   12.0%   +1.2pt     0.00   
+    260-279   23.7%    32.5%   32.0%   33.0%   -9.3pt     0.00   
+    280-299   23.9%    29.5%   29.0%   30.0%   -6.1pt     0.00   
+    300-319   17.4%    16.5%   16.0%   17.0%   +0.4pt     7.62   held
+    320-339   10.3%     5.6%    5.4%    5.9%   +4.4pt     0.00   
+    340-359    5.3%     1.7%    1.6%    1.7%   +3.6pt     0.00   
+    360-379    2.5%     0.8%    0.7%    0.8%   +1.7pt     0.00   
+    380-399    1.0%     0.5%    0.4%    0.5%   +0.5pt     0.00
+
+=== 2026-11-26 08:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 218, 1.55 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    2.3%     1.3%    1.2%    1.4%   +0.9pt     0.00   
+    240-259   15.7%    10.0%    9.0%   11.0%   +4.7pt     7.68   held
+    260-279   26.4%    32.5%   32.0%   33.0%   -6.6pt     0.00   
+    280-299   24.2%    31.5%   31.0%   32.0%   -7.8pt     0.00   
+    300-319   16.0%    17.0%   16.0%   18.0%   -2.0pt     7.62   held
+    320-339    8.6%     5.5%    5.1%    6.0%   +2.6pt     0.00   
+    340-359    4.1%     2.0%    1.9%    2.2%   +1.9pt     0.00   
+    360-379    1.7%     0.7%    0.6%    0.7%   +1.0pt     0.00   
+    380-399    0.7%     0.2%    0.2%    0.3%   +0.4pt     0.00
+
+=== 2026-11-26 12:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-26 15:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-26 19:57 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-27 00:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-27 04:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-27 08:03 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-27 11:57 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-27 16:05 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-27 19:57 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-28 00:01 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-28 03:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-28 08:05 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+=== 2026-11-28 11:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 219, 1.42 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    3.6%     2.9%    2.8%    3.1%   +0.5pt     0.00   
+    240-259   20.5%    14.5%   14.0%   15.0%   +5.5pt     7.68   BUY candidate (meets all 3 rules)
+    260-279   28.9%    43.5%   43.0%   44.0%  -15.1pt     0.00   
+    280-299   22.8%    25.5%   25.0%   26.0%   -3.2pt     0.00   
+    300-319   13.3%    10.5%   10.0%   11.0%   +2.3pt     7.62   held
+    320-339    6.5%     3.1%    3.1%    3.2%   +3.3pt     0.00   
+    340-359    2.8%     0.9%    0.8%    0.9%   +1.9pt     0.00   
+    360-379    1.1%     0.5%    0.4%    0.5%   +0.6pt     0.00
+
+------------------------------------------------------------------------------------------------
+Market E  —  elon-musk-of-tweets-november-24-december-1-2026
+Tables: 2026-11-28 15:59 Tbilisi through 2026-12-01 07:57 Tbilisi,
+plus the fresh 10:47 Tbilisi botreport snapshot (311 tweets, 0.43 days left).
+Saved tables in this section: 18
+------------------------------------------------------------------------------------------------
+
+=== 2026-11-28 15:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 158, 3.22 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    2.5%     0.2%    0.2%    0.3%   +2.2pt     0.00   
+    200-219    9.8%     1.1%    1.0%    1.3%   +8.5pt     0.00   
+    220-239   17.6%     5.0%    4.0%    6.0%  +11.6pt     0.00   BUY candidate (meets all 3 rules)
+    240-259   20.4%     9.0%    8.0%   10.0%  +10.4pt     0.00   BUY candidate (meets all 3 rules)
+    260-279   18.0%    19.5%   19.0%   20.0%   -2.0pt     0.00   
+    280-299   13.2%    21.5%   21.0%   22.0%   -8.8pt     0.00   
+    300-319    8.5%    17.1%   16.9%   17.3%   -8.8pt     0.00   
+    320-339    4.9%    10.2%    9.6%   10.9%   -6.0pt     0.00   
+    340-359    2.6%     6.7%    5.8%    7.6%   -5.0pt     0.00   
+    360-379    1.3%     3.3%    2.7%    3.9%   -2.6pt     0.00   
+    380-399    0.6%     2.4%    2.2%    2.5%   -1.9pt     0.00   
+    400-419    0.3%     1.6%    1.5%    1.7%   -1.4pt     0.00   
+    420-439    0.1%     0.9%    0.8%    1.0%   -0.9pt     0.00
+
+=== 2026-11-28 19:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 160, 3.05 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    2.7%     0.2%    0.2%    0.3%   +2.4pt     0.00   
+    200-219   10.8%     2.1%    2.0%    2.2%   +8.6pt     0.00   
+    220-239   18.8%     6.5%    6.0%    7.0%  +11.8pt     0.00   BUY candidate (meets all 3 rules)
+    240-259   21.0%    12.0%   11.0%   13.0%   +8.0pt     0.00   BUY candidate (meets all 3 rules)
+    260-279   17.9%    20.5%   20.0%   21.0%   -3.1pt     0.00   
+    280-299   12.6%    20.5%   20.0%   21.0%   -8.4pt     0.00   
+    300-319    7.7%    16.9%   16.8%   16.9%   -9.2pt     0.00   
+    320-339    4.3%    10.8%   10.4%   11.3%   -7.0pt     0.00   
+    340-359    2.2%     5.7%    5.6%    5.7%   -3.5pt     0.00   
+    360-379    1.1%     2.6%    2.5%    2.6%   -1.5pt     0.00   
+    380-399    0.5%     1.7%    1.6%    1.7%   -1.2pt     0.00   
+    400-419    0.2%     0.9%    0.9%    1.0%   -0.8pt     0.00
+
+=== 2026-11-29 00:00 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 169, 2.88 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    180-199    1.4%     0.2%    0.2%    0.3%   +1.1pt     0.00   
+    200-219    9.0%     1.8%    1.7%    1.8%   +7.2pt     0.00   
+    220-239   18.7%     8.5%    8.0%    9.0%   +9.7pt    19.15   BUY candidate (meets all 3 rules)
+    240-259   22.3%    14.5%   14.0%   15.0%   +7.3pt     7.08   BUY candidate (meets all 3 rules)
+    260-279   19.2%    23.5%   23.0%   24.0%   -4.8pt     0.00   
+    280-299   13.3%    20.5%   20.0%   21.0%   -7.7pt     0.00   
+    300-319    8.0%    14.9%   14.5%   15.4%   -7.4pt     0.00   
+    320-339    4.3%     8.8%    8.5%    9.0%   -4.7pt     0.00   
+    340-359    2.1%     3.9%    3.8%    3.9%   -1.8pt     0.00   
+    360-379    1.0%     2.1%    2.1%    2.2%   -1.2pt     0.00   
+    380-399    0.4%     0.9%    0.9%    1.0%   -0.6pt     0.00
+
+=== 2026-11-29 04:07 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 185, 2.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    2.5%     0.7%    0.6%    0.7%   +1.8pt     0.00   
+    220-239   11.7%     2.9%    2.8%    3.0%   +8.7pt    19.15   held
+    240-259   20.8%    11.5%   11.0%   12.0%   +8.8pt     7.08   BUY candidate (meets all 3 rules)
+    260-279   22.4%    22.5%   22.0%   23.0%   -0.6pt     0.00   
+    280-299   17.9%    26.5%   26.0%   27.0%   -9.1pt     0.00   
+    300-319   11.7%    17.5%   17.5%   17.6%   -5.9pt     0.00   
+    320-339    6.7%     9.6%    9.4%    9.8%   -3.1pt     0.00   
+    340-359    3.4%     5.1%    5.0%    5.1%   -1.7pt     0.00   
+    360-379    1.6%     2.4%    2.3%    2.4%   -0.8pt     0.00   
+    380-399    0.7%     0.9%    0.9%    1.0%   -0.3pt     0.00
+
+=== 2026-11-29 07:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 185, 2.55 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    200-219    4.5%     0.8%    0.7%    0.9%   +3.6pt     0.00   
+    220-239   16.3%     5.7%    5.5%    5.8%  +10.5pt    19.15   BUY candidate (meets all 3 rules)
+    240-259   23.9%    14.5%   14.0%   15.0%   +8.9pt     7.08   BUY candidate (meets all 3 rules)
+    260-279   22.2%    26.5%   26.0%   27.0%   -4.8pt     0.00   
+    280-299   15.6%    25.5%   25.0%   26.0%  -10.4pt     0.00   
+    300-319    9.1%    15.2%   15.1%   15.3%   -6.2pt     0.00   
+    320-339    4.7%     7.0%    6.9%    7.1%   -2.4pt     0.00   
+    340-359    2.2%     3.6%    3.5%    3.6%   -1.4pt     0.00   
+    360-379    0.9%     1.6%    1.5%    1.6%   -0.7pt     0.00
+
+=== 2026-11-29 11:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 204, 2.38 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    5.0%     1.0%    1.0%    1.1%   +3.9pt    19.15   held
+    240-259   17.1%     5.5%    5.0%    6.0%  +11.1pt     7.08   BUY candidate (meets all 3 rules)
+    260-279   24.4%    19.5%   19.0%   20.0%   +4.4pt     0.00   
+    280-299   22.0%    27.5%   27.0%   28.0%   -6.0pt     0.00   
+    300-319   15.1%    20.2%   19.6%   20.9%   -5.8pt     0.00   
+    320-339    8.6%    13.5%   13.2%   13.8%   -5.2pt     0.00   
+    340-359    4.3%     7.8%    7.5%    8.0%   -3.7pt     0.00   
+    360-379    2.0%     2.8%    2.6%    2.9%   -0.9pt     0.00   
+    380-399    0.8%     1.4%    1.3%    1.6%   -0.8pt     0.00
+
+=== 2026-11-29 16:01 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 217, 2.21 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.8%     0.1%    0.1%    0.2%   +0.6pt    19.15   held
+    240-259    8.5%     2.8%    2.6%    2.9%   +5.6pt     7.08   held
+    260-279   20.5%    11.5%   11.0%   12.0%   +8.5pt     8.26   BUY candidate (meets all 3 rules)
+    280-299   24.6%    27.5%   27.0%   28.0%   -3.4pt     0.00   
+    300-319   20.1%    26.4%   26.3%   26.5%   -6.4pt     0.00   
+    320-339   12.8%    15.3%   15.1%   15.6%   -2.8pt     0.00   
+    340-359    6.9%     9.0%    8.8%    9.2%   -2.3pt     0.00   
+    360-379    3.3%     3.6%    3.6%    3.7%   -0.4pt     0.00   
+    380-399    1.5%     1.8%    1.7%    1.8%   -0.3pt     0.00   
+    400-419    0.6%     0.8%    0.7%    0.8%   -0.2pt     0.00
+
+=== 2026-11-29 20:02 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 221, 2.04 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.5%     0.1%    0.1%    0.2%   +0.3pt    19.15   held
+    240-259    8.2%     1.7%    1.6%    1.7%   +6.5pt     7.08   held
+    260-279   21.3%     8.5%    8.0%    9.0%  +12.3pt     8.26   BUY candidate (meets all 3 rules)
+    280-299   25.6%    24.5%   24.0%   25.0%   +0.6pt     0.00   
+    300-319   20.3%    32.6%   32.5%   32.6%  -12.3pt     0.00   
+    320-339   12.5%    18.6%   18.4%   18.8%   -6.3pt     0.00   
+    340-359    6.5%     9.1%    9.0%    9.2%   -2.7pt     0.00   
+    360-379    3.0%     3.2%    3.1%    3.4%   -0.4pt     0.00   
+    380-399    1.3%     1.4%    1.3%    1.5%   -0.2pt     0.00
+
+=== 2026-11-29 23:59 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 249, 1.88 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.0%       -       -     0.1%   -0.1pt    19.15   held
+    240-259    0.1%     0.1%    0.1%    0.2%   -0.1pt     7.08   held
+    260-279    4.8%     1.1%    1.1%    1.2%   +3.6pt     8.26   held
+    280-299   18.8%     5.5%    5.0%    6.0%  +12.8pt    12.10   BUY candidate (meets all 3 rules)
+    300-319   26.5%    25.0%   24.6%   25.4%   +1.1pt     0.00   
+    320-339   22.5%    28.1%   27.7%   28.6%   -6.1pt     0.00   
+    340-359   14.2%    20.4%   20.2%   20.5%   -6.3pt     0.00   
+    360-379    7.4%    12.0%   11.7%   12.3%   -4.9pt     0.00   
+    380-399    3.4%     5.1%    4.9%    5.2%   -1.8pt     0.00   
+    400-419    1.4%     1.8%    1.8%    1.9%   -0.5pt     0.00   
+    420-439    0.5%     0.9%    0.8%    0.9%   -0.4pt     0.00
+
+=== 2026-11-30 04:02 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 268, 1.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.0%       -       -       -         -    19.15   held
+    240-259    0.0%       -       -       -         -     7.08   held
+    260-279    0.3%     0.1%    0.1%    0.2%   +0.1pt     8.26   held
+    280-299    9.0%     1.0%    1.0%    1.1%   +7.9pt    12.10   held
+    300-319   25.0%    11.3%   10.9%   11.8%  +13.2pt     7.45   BUY candidate (meets all 3 rules)
+    320-339   27.6%    26.8%   26.0%   27.6%   -0.0pt     0.00   
+    340-359   19.5%    28.4%   28.3%   28.6%   -9.1pt     0.00   
+    360-379   10.6%    15.2%   13.6%   16.8%   -6.2pt     0.00   
+    380-399    4.9%     7.6%    6.5%    8.7%   -3.8pt     0.00   
+    400-419    2.0%     5.0%    4.6%    5.4%   -3.4pt     0.00   
+    420-439    0.8%     1.9%    1.9%    2.0%   -1.2pt     0.00
+
+=== 2026-11-30 08:02 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 277, 1.54 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.0%       -       -       -         -    19.15   held
+    240-259    0.0%       -       -       -         -     7.08   held
+    260-279    0.0%       -       -     0.1%   -0.1pt     8.26   held
+    280-299    7.3%     0.9%    0.8%    1.0%   +6.3pt    12.10   held
+    300-319   27.5%    11.2%   11.1%   11.3%  +16.2pt     7.45   BUY candidate (meets all 3 rules)
+    320-339   30.0%    31.9%   31.8%   32.1%   -2.1pt     0.00   
+    340-359   19.5%    27.7%   27.6%   27.7%   -8.2pt     0.00   
+    360-379    9.6%    16.2%   16.0%   16.4%   -6.8pt     0.00   
+    380-399    4.0%     7.1%    6.8%    7.3%   -3.3pt     0.00   
+    400-419    1.5%     3.5%    3.3%    3.7%   -2.2pt     0.00   
+    420-439    0.5%     1.4%    1.3%    1.4%   -0.9pt     0.00
+
+=== 2026-11-30 12:05 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 287, 1.37 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.0%       -       -       -         -    19.15   held
+    240-259    0.0%       -       -       -         -     7.08   held
+    260-279    0.0%       -       -     0.1%   -0.1pt     8.26   held
+    280-299    2.6%     0.5%    0.4%    0.5%   +2.1pt    12.10   held
+    300-319   25.2%    11.3%   10.5%   12.1%  +13.1pt     7.45   BUY candidate (meets all 3 rules)
+    320-339   33.4%    30.4%   30.3%   30.5%   +2.9pt     0.00   
+    340-359   22.0%    31.1%   30.8%   31.3%   -9.3pt     0.00   
+    360-379   10.5%    16.0%   15.9%   16.1%   -5.6pt     0.00   
+    380-399    4.1%     6.2%    5.9%    6.6%   -2.5pt     0.00   
+    400-419    1.5%     3.0%    2.9%    3.2%   -1.7pt     0.00   
+    420-439    0.5%     1.2%    1.2%    1.3%   -0.8pt     0.00
+
+=== 2026-11-30 15:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 287, 1.22 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.0%       -       -       -         -    19.15   held
+    240-259    0.0%       -       -       -         -     7.08   held
+    260-279    0.0%       -       -       -         -     8.26   held
+    280-299    4.5%     1.5%    1.3%    1.7%   +2.8pt    12.10   held
+    300-319   31.7%    14.3%   14.1%   14.6%  +17.1pt     7.45   BUY candidate (meets all 3 rules)
+    320-339   33.3%    35.2%   35.0%   35.4%   -2.1pt     0.00   
+    340-359   18.6%    29.5%   29.3%   29.7%  -11.1pt     0.00   
+    360-379    7.8%    13.3%   13.1%   13.5%   -5.7pt     0.00   
+    380-399    2.8%     4.4%    4.3%    4.5%   -1.7pt     0.00   
+    400-419    0.9%     1.8%    1.7%    1.9%   -1.0pt     0.00
+
+=== 2026-11-30 19:58 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 289, 1.05 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.0%       -       -       -         -    19.15   held
+    240-259    0.0%       -       -       -         -     7.08   held
+    260-279    0.0%       -       -       -         -     8.26   held
+    280-299    4.7%     0.9%    0.7%    1.0%   +3.7pt    12.10   held
+    300-319   35.2%    11.0%   10.5%   11.5%  +23.7pt     7.45   BUY candidate (meets all 3 rules)
+    320-339   33.5%    38.0%   37.6%   38.5%   -5.0pt     0.00   
+    340-359   17.0%    33.7%   33.1%   34.2%  -17.2pt     0.00   
+    360-379    6.5%    10.9%   10.5%   11.4%   -4.9pt     0.00   
+    380-399    2.2%     2.9%    2.7%    3.2%   -1.0pt     0.00   
+    400-419    0.7%     1.4%    1.3%    1.5%   -0.8pt     0.00
+
+=== 2026-12-01 00:07 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 294, 0.87 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.0%       -       -       -         -    19.15   held
+    240-259    0.0%       -       -       -         -     7.08   held
+    260-279    0.0%       -       -       -         -     8.26   held
+    280-299    3.1%     0.7%    0.6%    0.7%   +2.4pt    12.10   held
+    300-319   41.6%    26.9%   26.7%   27.0%  +14.6pt     7.45   BUY candidate (meets all 3 rules)
+    320-339   34.2%    43.5%   43.2%   43.7%   -9.5pt     0.00   
+    340-359   14.4%    20.9%   20.7%   21.2%   -6.8pt     0.00   
+    360-379    4.8%     7.1%    7.0%    7.1%   -2.3pt     0.00   
+    380-399    1.4%     0.8%    0.7%    0.8%   +0.6pt     0.00
+
+=== 2026-12-01 04:07 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 296, 0.71 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.0%       -       -       -         -    19.15   held
+    240-259    0.0%       -       -       -         -     7.08   held
+    260-279    0.0%       -       -       -         -     8.26   held
+    280-299    4.1%     0.7%    0.6%    0.7%   +3.4pt    12.10   held
+    300-319   52.0%    44.6%   44.4%   44.9%   +7.1pt     7.45   BUY candidate (meets all 3 rules)
+    320-339   30.3%    34.2%   34.0%   34.4%   -4.1pt     0.00   
+    340-359   10.0%    16.1%   15.6%   16.6%   -6.6pt     0.00   
+    360-379    2.8%     3.6%    3.5%    3.6%   -0.8pt     0.00   
+    380-399    0.7%     0.5%    0.4%    0.5%   +0.2pt     0.00
+
+=== 2026-12-01 07:57 Tbilisi
+--- MARKET vs OUR MODEL   (tweets so far 300, 0.55 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    220-239    0.0%       -       -       -         -    19.15   held
+    240-259    0.0%       -       -       -         -     7.08   held
+    260-279    0.0%       -       -       -         -     8.26   held
+    280-299    0.0%       -       -       -         -    12.10   held
+    300-319   60.5%    61.5%   61.1%   62.0%   -1.5pt     7.45   held
+    320-339   29.1%    30.2%   30.1%   30.3%   -1.2pt     0.00   
+    340-359    7.9%     7.4%    7.3%    7.5%   +0.4pt     0.00   
+    360-379    1.9%     0.9%    0.9%    1.0%   +0.9pt     0.00
+
+=== 2026-12-01 10:47 Tbilisi  (fresh server botreport; not yet in predictions_history.txt)
+--- MARKET vs OUR MODEL   (tweets so far 311, 0.43 days left, model: light) ------------------------
+     Bucket    Ours  Mkt mid     Bid     Ask     Edge  Held sh   Signal
+    300-319   39.1%    40.0%   39.7%   40.2%   -1.1pt     7.45   held
+    320-339   46.6%    48.4%   48.3%   48.6%   -2.0pt     0.00   
+    340-359   11.3%    11.1%   11.0%   11.1%   +0.2pt     0.00   
+    360-379    2.4%     0.9%    0.8%    1.0%   +1.4pt     0.00
+
+================================================================================================
+END
+================================================================================================
